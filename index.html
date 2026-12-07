@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #2
 .fld>span{font-size:14px;font-weight:600;color:var(--slate)}
 input[type=text],input[type=number],input[type=date]{font-size:16px;height:46px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;background:var(--bg);width:100%}
 .amt{font-size:30px!important;height:60px!important;font-weight:800}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px;background:var(--panel)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px;background:var(--panel)}
 .seg label{position:relative;text-align:center}
 .seg input{position:absolute;opacity:0;inset:0}
 .seg span{display:block;padding:9px 0;border-radius:9px;font-weight:700;cursor:pointer}
@@ -175,7 +175,49 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 [data-sec]{scroll-margin-top:12px}
 .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
+.view{padding-bottom:24px}
+.tabs button{position:relative}
+.dot{position:absolute;top:8px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+@media(min-width:900px){.dot{left:30px;top:6px}}
+.bslab{background:var(--g);color:#fff;border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px;align-items:end;margin-bottom:18px}
+.bslab .lbl{font-size:16px;font-weight:600;color:#d6f5e3}
+.bbig{font-size:clamp(40px,7vw,60px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--mint);white-space:nowrap}
+.bcount{font-weight:700;margin-bottom:8px}
+.bslab .tr{background:rgba(255,255,255,.18);height:12px}
+.bslab .tr i{background:var(--mint)}
+.bill{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.bill.once{grid-template-columns:48px minmax(0,1fr) auto 44px}
+.chkb{width:44px;height:44px;border-radius:12px;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:0}
+.chkb svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.bill.paid .chkb{background:var(--g);border-color:var(--g)}
+.bill.paid .chkb svg{opacity:1}
+.bmain b{display:block;font-size:17px;line-height:1.25}
+.bmain small{display:block;font-size:14px;color:var(--slate);font-weight:600}
+.bill.late .bmain small{color:var(--red)}
+.bill.paid .bmain b{color:var(--slate)}
+.bamt{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bamt small{display:block;font-size:13px;color:var(--slate);font-weight:600}
+.bpay{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding-top:6px}
+.bpay .btn{height:46px;width:auto;font-size:15px}
+.bhead{font-size:14px;font-weight:700;color:var(--slate);margin:18px 0 2px}
+.btn.cover{background:#fff;color:#0f5132;margin-top:4px}
+.ent b.tk{color:var(--gi)}
+.ent b.sv{color:var(--slate)}
+.inchd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-top:30px}
+.inchd h2{margin:0}
+.inchd p{margin:0;font-weight:700;color:var(--slate)}
+.once{border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px}
+.once h3{margin:0 0 4px;font-size:18px}
+.once .hint{margin:0 0 12px}
+.onceg{display:grid;grid-template-columns:minmax(0,1fr) 7em 5.5em;gap:10px}
+.fx.bl{grid-template-columns:minmax(0,1fr) 6.5em auto auto 44px}
+.dlab{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--slate);white-space:nowrap}
+.dlab input{width:3.6em;text-align:center}
+.vchk{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;min-height:44px;cursor:pointer;white-space:nowrap}
+.vchk input{width:20px;height:20px;accent-color:var(--g)}
+.colh.bl{grid-template-columns:minmax(0,1fr) 6.5em auto auto 44px}
 @media(max-width:820px){.top,.two,.pgrid,.adv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fx.bl{grid-template-columns:minmax(0,1fr) 5.5em 44px;row-gap:2px;padding-bottom:8px;border-bottom:1px solid var(--line)}.fx.bl>[data-f="n"]{grid-area:1/1}.fx.bl>[data-f="a"]{grid-area:1/2}.fx.bl>.del{grid-area:1/3}.fx.bl>.vchk{grid-area:2/1}.fx.bl>.dlab{grid-area:2/2/3/4}.colh.bl{display:none}.bslab{grid-template-columns:minmax(0,1fr)}.onceg{grid-template-columns:minmax(0,1fr) 6em 4.5em}}
 @media(max-width:600px){header{padding-block:16px 12px}.nav b{min-width:8em;font-size:16px}.catrow{grid-template-columns:6.5em minmax(0,1fr) auto}.fx{grid-template-columns:minmax(0,1fr) 6em 44px}.fx.inc,.colh{grid-template-columns:minmax(0,1fr) 6em 3.8em 44px}.fl-out{height:90px}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .45s ease}}
 </style>
@@ -192,16 +234,19 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 </header>
 </div>
 <nav class="tabs" aria-label="Skiltys"><div class="wrap" id="tabs">
-  <button type="button" data-go="secTop"><svg viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7l3-3h11"/><circle cx="16.5" cy="13.5" r="1.2"/></svg><span>Likutis</span></button>
-  <button type="button" data-go="addForm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Pridėti</span></button>
-  <button type="button" data-go="secFlow"><svg viewBox="0 0 24 24"><path d="M6 19v-8M12 19V5M18 19v-5M3 21h18"/></svg><span>Išlaidos</span></button>
-  <button type="button" data-go="secAdv"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span>Patarimai</span></button>
-  <button type="button" data-go="planSec"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Planas</span></button>
+  <button type="button" data-go="pradzia"><svg viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7l3-3h11"/><circle cx="16.5" cy="13.5" r="1.2"/></svg><span>Likutis</span></button>
+  <button type="button" data-go="prideti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Pridėti</span></button>
+  <button type="button" data-go="saskaitos"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 9l2 2 4-4M9 15h6"/></svg><span>Mėnuo</span><i class="dot" id="billDot" hidden></i></button>
+  <button type="button" data-go="islaidos"><svg viewBox="0 0 24 24"><path d="M6 19v-8M12 19V5M18 19v-5M3 21h18"/></svg><span>Išlaidos</span></button>
+  <button type="button" data-go="planas"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Planas</span></button>
 </div></nav>
 <div class="wrap">
 
+<div class="note" id="untrackedNote" hidden><p id="untrackedTxt"></p><button class="btn ghost" type="button" id="startTrack">Pradėti vesti šį mėnesį</button></div>
+
+<div class="view" data-view="pradzia">
 <div class="note" id="sampleNote" hidden>
-  <p><b>Čia pavyzdys.</b> Taip atrodo mėnuo, kai jau vedi išlaidas. Įvesk savo pajamas plane apačioje arba pirmą išlaidą, ir pavyzdys išsitrins.</p>
+  <p><b>Čia pavyzdys.</b> Taip atrodo mėnuo, kai jau vedi išlaidas. Įvesk savo pajamas skiltyje „Planas“ arba pirmą išlaidą, ir pavyzdys išsitrins.</p>
   <button class="btn ghost" id="startBtn">Pradėti savo</button>
 </div>
 <div class="note" id="backupNote" hidden><p id="backupNoteTxt">Seniai darei atsarginę kopiją. Išsaugok ją, kad neprarastum duomenų.</p><button class="btn ghost" type="button" id="backupNow">Išsaugoti kopiją</button></div>
@@ -215,12 +260,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
     <div class="meter" id="meter"><div class="bar" id="bar"></div></div>
     <ul class="legend" id="legend"></ul>
     <p class="sum" id="sum"></p>
+    <button class="btn cover" type="button" id="coverBtn" hidden></button>
   </div>
 
   <form class="panel" id="addForm" autocomplete="off" data-sec>
     <div class="seg" role="radiogroup" aria-label="Įrašo tipas">
       <label><input type="radio" name="kind" value="out" checked><span>Išlaida</span></label>
       <label><input type="radio" name="kind" value="in"><span>Pajamos</span></label>
+      <label><input type="radio" name="kind" value="sav"><span>Santaupos</span></label>
     </div>
     <label class="fld"><span>Suma, €</span><input class="amt" id="amt" type="text" inputmode="decimal" placeholder="0,00"></label>
     <div class="fld"><span>Kategorija</span><div class="cats" id="cats"></div></div>
@@ -230,10 +277,45 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
     </div>
     <button class="btn" type="submit" id="addBtn">Pridėti išlaidą</button>
     <p class="err" id="err"></p>
-    <p class="hint" id="kindHint" hidden>Algą ir avansą įrašyk plane apačioje: jie kartojasi kas mėnesį. Čia įvesk tik papildomas pajamas, pvz. premiją ar grąžintą skolą.</p>
+    <p class="hint" id="kindHint" hidden>Algą ir avansą žymėk skiltyje „Mėnuo“. Čia įvesk tik papildomas šio mėnesio pajamas, pvz. antrą algą, premiją ar grąžintą skolą.</p>
+    <p class="hint" id="savHint" hidden>„Paėmiau iš santaupų“: suma pridedama prie šio mėnesio pinigų ir atimama iš santaupų. „Įdėjau į santaupas“: atvirkščiai.</p>
+    <p class="hint" id="billHint">Elektrą, vandenį ir kitas sąskaitas žymėk skiltyje „Mėnuo“, ne čia.</p>
   </form>
 </div>
+</div>
 
+<div class="view" data-view="saskaitos" hidden>
+<section id="secBills">
+  <div class="bslab">
+    <div><div class="lbl" id="billLbl">Liko sumokėti</div><div class="bbig" id="billLeft">0 €</div></div>
+    <div class="bprog"><div class="bcount" id="billCount"></div><div class="tr"><i id="billBar"></i></div></div>
+  </div>
+  <div id="billList"></div>
+  <div class="inchd"><h2>Pajamos</h2><p id="incSum"></p></div>
+  <div id="incListWrap">
+  <p class="hint" style="margin:0 0 4px">Pažymėk, kai gauni algą ar avansą, ir įrašyk tikrą sumą: kiekvieną mėnesį ji gali būti kitokia.</p>
+  <div id="incList"></div>
+  <p class="hint">Negavai algos? Paspausk varnelę ir įrašyk 0. Gavai dvi algas? Antrą įrašyk per „Pridėti“ → „Pajamos“ → „Alga“.</p>
+  </div>
+  <div class="inchd"><h2>Taupymas</h2><p id="stashSum"></p></div>
+  <div id="savList"></div>
+  <p class="hint">Paėmei pinigų iš santaupų arba įdėjai papildomai? Įrašyk per „Pridėti“ → „Santaupos“.</p>
+  <form class="once" id="onceForm" autocomplete="off">
+    <h3>Vienkartinis mokėjimas šį mėnesį</h3>
+    <p class="hint">Pvz. metinis draudimas ar technikinė apžiūra: bus tik šiame mėnesyje.</p>
+    <div class="onceg">
+      <label class="fld"><span>Pavadinimas</span><input type="text" id="onceN" maxlength="40" placeholder="pvz. Automobilio draudimas"></label>
+      <label class="fld"><span>Suma, €</span><input type="text" id="onceA" inputmode="decimal" placeholder="0"></label>
+      <label class="fld"><span>Iki dienos</span><input type="text" id="onceD" inputmode="numeric" maxlength="2" placeholder="–"></label>
+    </div>
+    <button class="btn ghost" type="submit">+ Pridėti mokėjimą</button>
+    <p class="err" id="onceErr"></p>
+  </form>
+  <p class="hint">Kas mėnesį pasikartojančias sąskaitas pridėk arba keisk skiltyje <a href="#planas">„Planas“</a>.</p>
+</section>
+</div>
+
+<div class="view" data-view="islaidos" hidden>
 <section id="secFlow" data-sec>
   <div class="flowhd"><h2>Mėnesio srautas</h2><p id="flowTot"></p></div>
   <div class="flow">
@@ -255,7 +337,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
     <div id="list"></div>
   </div>
 </section>
+</div>
 
+<div class="view" data-view="planas" hidden>
 <section id="secAdv" data-sec>
   <h2>Kaip paskirstyti pinigus</h2>
   <div class="adv">
@@ -281,13 +365,16 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
       <div class="blk">
         <label class="fld"><span>Kiek atidedu taupymui per mėnesį, €</span><input id="sav" type="text" inputmode="decimal" placeholder="0"></label>
         <div class="quick" id="quick"><button type="button" data-p="10">10 %</button><button type="button" data-p="15">15 %</button><button type="button" data-p="20">20 %</button></div>
-        <label class="fld"><span>Kiek santaupų jau turiu, €</span><input id="stash" type="text" inputmode="decimal" placeholder="0"></label>
+        <label class="fld"><span>Kiek santaupų turiu dabar, €</span><input id="stash" type="text" inputmode="decimal" placeholder="0"></label>
+        <p class="hint" style="margin-top:-6px">Skaičiuojama automatiškai: pažymėti pervedimai pridedami, paimtos sumos atimamos. Jei nesutampa su banku, pataisyk ranka.</p>
       </div>
     </div>
     <div>
-      <div class="fld" style="margin-bottom:6px"><span>Fiksuotos išlaidos (kas mėnesį tos pačios)</span></div>
+      <div class="fld" style="margin-bottom:6px"><span>Sąskaitos ir mokesčiai (kas mėnesį)</span></div>
+      <p class="hint" style="margin:0 0 10px">Pažymėk „Kintama“, jei suma kas mėnesį skiriasi (elektra, vanduo, šildymas). Įrašyk apytikslę sumą, o tikrąją įvesi mokėdamas skiltyje „Sąskaitos“.</p>
+      <div class="colh bl"><span>Pavadinimas</span><span>Suma, €</span><span>Mokėti</span><span></span><span></span></div>
       <div id="fixed"></div>
-      <button class="btn ghost" type="button" data-add="fixed">+ Pridėti eilutę</button>
+      <button class="btn ghost" type="button" data-add="fixed">+ Pridėti sąskaitą</button>
       <p class="hint">Plano pakeitimai galioja šiam ir kitiems mėnesiams. Praėjusių mėnesių planas nesikeičia.</p>
     </div>
   </div>
@@ -311,6 +398,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   <p class="err" id="dataErr"></p>
 </section>
 </div>
+</div>
 
 <dialog id="restoreDlg" aria-labelledby="dlgTitle">
   <h3 id="dlgTitle">Atkurti duomenis iš kopijos?</h3>
@@ -322,7 +410,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 
 <script>
 {
-const CATS={out:["Maistas","Kavinės","Transportas","Namai","Sveikata","Pramogos","Drabužiai","Dovanos","Kita"],in:["Premija","Grąžinta skola","Pardaviau","Kitos pajamos"]};
+const CATS={out:["Maistas","Kavinės","Transportas","Namai","Sveikata","Pramogos","Drabužiai","Dovanos","Kita"],in:["Alga","Premija","Grąžinta skola","Pardaviau","Kitos pajamos"],sav:["Paėmiau iš santaupų","Įdėjau į santaupas"]};
+const TAKE="Paėmiau iš santaupų";
 const NEEDS=new Set(["Maistas","Transportas","Namai","Sveikata"]);
 const MN=["Sausis","Vasaris","Kovas","Balandis","Gegužė","Birželis","Liepa","Rugpjūtis","Rugsėjis","Spalis","Lapkritis","Gruodis"];
 const MA=["sausį","vasarį","kovą","balandį","gegužę","birželį","liepą","rugpjūtį","rugsėjį","spalį","lapkritį","gruodį"];
@@ -341,11 +430,19 @@ const curKey=`m-${now.getFullYear()}-${pad(now.getMonth()+1)}`;
 const keyOf=(y,m)=>`m-${y}-${pad(m+1)}`;
 const dim=(y,m)=>new Date(y,m+1,0).getDate();
 const DEF_INC=[{n:"Alga",a:0,day:10},{n:"Avansas",a:0,day:28}];
-const DEF_FIX=[{n:"Nuoma / būsto paskola",a:0},{n:"Komunalinės",a:0},{n:"Telefonas ir internetas",a:0},{n:"Transportas",a:0},{n:"Prenumeratos",a:0}];
+const DEF_FIX=[{n:"Nuoma / būsto paskola",a:0},{n:"Elektra",a:0,v:true},{n:"Vanduo ir šildymas",a:0,v:true},{n:"Telefonas ir internetas",a:0},{n:"Transportas",a:0},{n:"Prenumeratos",a:0}];
 const clone=o=>JSON.parse(JSON.stringify(o));
+/* A bill as the plan keeps it: no paid state, no one-off rows. */
+const planBill=f=>{const o={n:String(f.n||""),a:+f.a||0};if(f.v)o.v=true;if(+f.day>=1)o.day=Math.min(31,Math.round(+f.day));return o};
+const planBills=list=>(list||[]).filter(f=>!f.once).map(planBill);
+/* An income as the plan keeps it (no "received" state), and what it brings this month: the real amount once received. */
+const planInc=f=>({n:String(f.n||""),a:+f.a||0,day:Math.min(31,Math.max(1,Math.round(+f.day||1)))});
+const incAmt=f=>f.got&&isFinite(+f.act)&&f.act!==null&&f.act!==""?+f.act:(+f.a||0);
+/* What a bill costs this month: the real amount once a variable bill is paid, otherwise the planned one. */
+const billAmt=f=>f.v&&f.paid&&isFinite(+f.act)&&f.act!==null&&f.act!==""?+f.act:(+f.a||0);
 
 const sd=day=>`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(Math.min(day,now.getDate()))}`;
-const SAMPLE={incomes:[{n:"Alga",a:1050,day:5},{n:"Avansas",a:600,day:28}],savings:200,stash:900,fixed:[{n:"Nuoma",a:450},{n:"Komunalinės",a:90},{n:"Telefonas ir internetas",a:25},{n:"Transportas",a:60},{n:"Prenumeratos",a:15}],
+const SAMPLE={incomes:[{n:"Alga",a:1050,day:5,got:sd(5),act:1050},{n:"Avansas",a:600,day:28}],savings:200,stash:900,fixed:[{n:"Nuoma",a:450,day:5,paid:sd(3)},{n:"Elektra",a:45,v:true,day:20},{n:"Vanduo ir šildymas",a:60,v:true,day:25},{n:"Telefonas ir internetas",a:25,day:10,paid:sd(5)},{n:"Transportas",a:60},{n:"Prenumeratos",a:15,day:1,paid:sd(1)}],
  entries:[{id:"s1",a:38.4,c:"Maistas",t:"Maxima",d:sd(1)},{id:"s2",a:6.8,c:"Kavinės",t:"Kava ir bandelė",d:sd(2)},{id:"s3",a:52.1,c:"Maistas",t:"Lidl",d:sd(3)},{id:"s4",a:9.5,c:"Kavinės",t:"Pietūs",d:sd(4)},{id:"s5",a:34.99,c:"Drabužiai",t:"Megztinis",d:sd(4)},{id:"s6",a:18.9,c:"Kavinės",t:"Bolt Food",d:sd(5)},{id:"s7",a:12.3,c:"Sveikata",t:"Vaistinė",d:sd(6)},{id:"s8",a:14,c:"Pramogos",t:"Kinas",d:sd(6)},{id:"s9",a:27.6,c:"Maistas",t:"Rimi",d:sd(7)},{id:"s10",a:3.2,c:"Kavinės",t:"Kava",d:sd(7)},{id:"s11",a:40,c:"Grąžinta skola",t:"Draugas grąžino",d:sd(6),k:"in"}]};
 
 let db=null,uid=null,useLocal=false,sample=false;
@@ -357,8 +454,10 @@ const kind=()=>document.querySelector("input[name=kind]:checked").value;
 function renderCatsPick(){
   const k=kind();
   $("cats").innerHTML=CATS[k].map((c,i)=>`<label><input type="radio" name="cat" value="${c}"${i===0?" checked":""}><span>${c}</span></label>`).join("");
-  $("addBtn").textContent=k==="in"?"Pridėti pajamas":"Pridėti išlaidą";
+  $("addBtn").textContent=k==="in"?"Pridėti pajamas":k==="sav"?"Įrašyti":"Pridėti išlaidą";
   $("kindHint").hidden=k!=="in";
+  $("savHint").hidden=k!=="sav";
+  $("billHint").hidden=k!=="out";
 }
 renderCatsPick();
 $("date").value=todayStr;
@@ -368,12 +467,25 @@ function norm(m){
   delete m.income;
   const obj=x=>x&&typeof x==="object"&&!Array.isArray(x);
   m.entries=(Array.isArray(m.entries)?m.entries:[]).filter(e=>obj(e)&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)&&isFinite(+e.a)).map(e=>({...e,id:String(e.id||Math.random().toString(36).slice(2)),c:String(e.c||"Kita"),t:String(e.t||"")}));
-  m.incomes=m.incomes.filter(obj);
-  m.fixed=(Array.isArray(m.fixed)?m.fixed:[]).filter(obj);
+  m.incomes=m.incomes.filter(obj).map(f=>{
+    const o=planInc(f);
+    if(typeof f.got==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(f.got)){o.got=f.got;if(isFinite(+f.act)&&f.act!==null&&f.act!=="")o.act=+f.act}
+    return o;
+  });
+  m.fixed=(Array.isArray(m.fixed)?m.fixed:[]).filter(obj).map(f=>{
+    const o=planBill(f);
+    if(f.once)o.once=true;
+    if(typeof f.paid==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(f.paid)){o.paid=f.paid;if(o.v&&isFinite(+f.act)&&f.act!==null&&f.act!=="")o.act=+f.act}
+    return o;
+  });
   m.savings=+m.savings||0;
+  if(typeof m.savDone==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(m.savDone)){if(!(isFinite(+m.savAct)&&m.savAct!==null&&m.savAct!==""))delete m.savAct;else m.savAct=+m.savAct}
+  else{delete m.savDone;delete m.savAct}
+  m.entries=m.entries.map(e=>{const o={...e};if(!["in","take","save"].includes(o.k))delete o.k;return o});
   return m;
 }
-function blankMonth(p){return{incomes:clone(p?.incomes||DEF_INC),savings:p?.savings||0,fixed:clone(p?.fixed||DEF_FIX),entries:[]}}
+function blankMonth(p){return{incomes:(p?.incomes||DEF_INC).map(planInc),savings:p?.savings||0,fixed:planBills(p?.fixed||DEF_FIX),entries:[]}}
+const emptyMonth=()=>({incomes:[],savings:0,fixed:[],entries:[]});
 
 const PFX="budget:";
 function lsGet(k){try{const v=localStorage.getItem(PFX+k);return v?JSON.parse(v):null}catch(e){return null}}
@@ -397,7 +509,7 @@ function writeDoc(k,v){
 }
 function status(t){$("status").textContent=t}
 function saveMonth(){if(!sample)writeDoc(keyOf(view.y,view.m),month)}
-function planFromMonth(){plan={...(plan||{}),incomes:month.incomes,savings:month.savings,fixed:month.fixed}}
+function planFromMonth(){plan={...(plan||{}),incomes:month.incomes.map(planInc),savings:month.savings,fixed:planBills(month.fixed)}}
 function doPlanSave(){
   planT=0;
   saveMonth();
@@ -416,13 +528,24 @@ function flushPending(){
 function leaveSample(){
   if(!sample)return;
   sample=false;
-  month.entries=[];delete month.stash;
+  month.entries=[];delete month.stash;delete month.savDone;delete month.savAct;month.fixed=planBills(month.fixed);month.incomes=month.incomes.map(planInc);payingIdx=-1;gettingIdx=-1;
   plan={stash:SAMPLE.stash};planFromMonth();
   $("sampleNote").hidden=true;$("fromSample").hidden=false;
   writeDoc("plan",plan);saveMonth();render();
 }
+/* A past month you never opened stays empty; the first edit in it (or the button) starts it from the plan. */
+let untracked=false;
+function startTracking(){
+  if(!untracked)return;
+  untracked=false;
+  const keep=month.entries;
+  month=blankMonth(plan);month.entries=keep;
+  $("untrackedNote").hidden=true;
+  saveMonth();renderPlan();render();
+}
+function beginEdit(){if(sample)leaveSample();else if(untracked)startTracking()}
 function startFresh(){
-  sample=false;
+  sample=false;untracked=false;$("untrackedNote").hidden=true;
   month=blankMonth(null);plan={stash:0};planFromMonth();
   $("sampleNote").hidden=true;$("fromSample").hidden=true;
   writeDoc("plan",plan);saveMonth();renderPlan();render();
@@ -430,16 +553,17 @@ function startFresh(){
 
 async function load(){
   const k=keyOf(view.y,view.m);
-  showAll=false;
+  showAll=false;payingIdx=-1;gettingIdx=-1;savingOpen=false;
   status("Kraunama…");
   const to=setTimeout(()=>status("Duomenų kol kas nepavyksta pasiekti, bandoma toliau…"),10000);
   try{
     if(!plan)plan=await readDoc("plan");
     let m=await readDoc(k);
     clearTimeout(to);status("");
-    sample=false;
+    sample=false;untracked=false;
     if(!m){
       if(!plan&&k===curKey){m=clone(SAMPLE);sample=true}
+      else if(k<curKey){m=emptyMonth();untracked=true}
       else m=blankMonth(plan);
     }
     month=norm(m);
@@ -448,24 +572,39 @@ async function load(){
     month=month||blankMonth(plan);
   }
   $("sampleNote").hidden=!sample;
+  $("untrackedNote").hidden=!untracked;
+  $("untrackedTxt").textContent=`${MN[view.m]} ${view.y}: šio mėnesio duomenų nevedei, todėl čia nieko nėra. Kiekvieno mėnesio pajamos, sąskaitos ir išlaidos saugomos atskirai.`;
+  $("startTrack").textContent=`Pradėti vesti ${MA[view.m]}`;
   renderPlan();render();
 }
 
-function stashVal(){return sample?SAMPLE.stash:(+plan?.stash||0)}
+/* Savings balance = the amount you typed in once (plan.stash, the base)
+   + every monthly transfer marked as done + money put in − money taken out, across all months. */
+const sumK=(m,k)=>(m.entries||[]).filter(e=>e.k===k).reduce((s,e)=>s+(+e.a||0),0);
+const savEff=m=>m.savDone&&isFinite(+m.savAct)&&m.savAct!==null&&m.savAct!==""?+m.savAct:(+m.savings||0);
+function savFlow(m){return (m.savDone?savEff(m):0)+sumK(m,"save")-sumK(m,"take")}
+function savDerived(){
+  if(sample)return 0;
+  const cur=keyOf(view.y,view.m);let s=untracked?0:savFlow(month);
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(PFX+"m-")&&k.slice(PFX.length)!==cur){const m=JSON.parse(localStorage.getItem(k));if(m&&typeof m==="object")s+=savFlow(m)}}}catch(e){}
+  return s;
+}
+function stashVal(){return sample?SAMPLE.stash:Math.round(((+plan?.stash||0)+savDerived())*100)/100}
 function totals(){
-  const planned=month.incomes.reduce((s,f)=>s+(+f.a||0),0);
-  const extra=month.entries.filter(e=>e.k==="in").reduce((s,e)=>s+(+e.a||0),0);
+  const planned=month.incomes.reduce((s,f)=>s+incAmt(f),0);
+  const extra=sumK(month,"in");
   const inc=planned+extra;
-  const fixed=month.fixed.reduce((s,f)=>s+(+f.a||0),0);
-  const sav=+month.savings||0;
-  const free=inc-fixed-sav;
-  const outs=month.entries.filter(e=>e.k!=="in");
+  const fixed=month.fixed.reduce((s,f)=>s+billAmt(f),0);
+  const sav=savEff(month);
+  const take=sumK(month,"take"),put=sumK(month,"save");
+  const free=inc+take-fixed-sav-put;
+  const outs=month.entries.filter(e=>!e.k);
   const spent=outs.reduce((s,e)=>s+(+e.a||0),0);
   const needs=outs.filter(e=>NEEDS.has(e.c)).reduce((s,e)=>s+(+e.a||0),0);
-  return{planned,extra,inc,fixed,sav,free,spent,needs,wants:spent-needs,left:free-spent};
+  return{planned,extra,inc,fixed,sav,take,put,free,spent,needs,wants:spent-needs,left:free-spent};
 }
 function phase(){const k=keyOf(view.y,view.m);return k===curKey?"cur":k<curKey?"past":"fut"}
-function received(f){const p=phase();return p==="past"||(p==="cur"&&(+f.day||1)<=now.getDate())}
+function received(f){return !!f.got}
 
 function render(){
   const ph=phase(),isCur=ph==="cur",days=dim(view.y,view.m);
@@ -476,8 +615,9 @@ function render(){
   $("left").textContent=eur(Math.abs(t.left));
   $("left").classList.toggle("neg",t.left<0);
   const dl=isCur?days-now.getDate()+1:0;
-  if(!t.inc)$("perDay").textContent="Įvesk pajamas plane apačioje, ir čia matysi, kiek gali išleisti.";
-  else if(t.left<0)$("perDay").textContent="Šią sumą tektų imti iš santaupų. Iki mėnesio pabaigos leisk tik būtiniausioms išlaidoms.";
+  if(untracked)$("perDay").textContent="Šio mėnesio duomenų nevedei.";
+  else if(!t.inc)$("perDay").textContent="Įvesk pajamas skiltyje „Planas“, ir čia matysi, kiek gali išleisti.";
+  else if(t.left<0)$("perDay").textContent="Trūksta pinigų. Jei šią sumą paimi iš santaupų, pažymėk tai mygtuku žemiau.";
   else if(isCur)$("perDay").textContent=`≈ ${eur(t.left/dl)} per dieną, liko ${dl} d.`;
   else $("perDay").textContent=ph==="past"?(t.left>0?"Šią sumą verta papildomai pervesti į santaupas.":""):"Mėnuo dar neprasidėjo.";
   const pills=[];
@@ -487,37 +627,210 @@ function render(){
   }
   if(isCur){
     const next=month.incomes.filter(f=>(+f.a||0)>0&&!received(f)).sort((a,b)=>a.day-b.day)[0];
-    if(next)pills.push(`Laukiama: ${next.n||"pajamos"} ${eur(next.a)}, ${next.day} d.`);
+    if(next)pills.push(next.day<=now.getDate()?`Ar gavai: ${next.n||"pajamos"}? Pažymėk skiltyje „Mėnuo“`:`Laukiama: ${next.n||"pajamos"} ${eur(next.a)}, ${next.day} d.`);
   }
+  const unpaid=month.fixed.filter(f=>!f.paid&&billAmt(f)>0);
+  if(ph!=="fut"&&unpaid.length)pills.push(`Nesumokėta sąskaitų: ${unpaid.length} (${eur(unpaid.reduce((s,f)=>s+billAmt(f),0))})`);
+  if(!untracked)pills.push(`Santaupos: ${eur(stashVal())}`);
   $("pills").innerHTML=pills.map(p=>`<span class="pill">${esc(p)}</span>`).join("");
+  const toSav=t.sav+t.put;
   const over=Math.max(0,t.spent-Math.max(t.free,0)),spentIn=t.spent-over;
-  const total=Math.max(t.inc,t.fixed+t.sav+t.spent);
+  const total=Math.max(t.inc+t.take,t.fixed+toSav+t.spent);
   const ww=v=>total>0?Math.max(0,v/total*100):0;
-  $("bar").innerHTML=[["s-fix",t.fixed],["s-sav",t.sav],["s-sp",spentIn],["s-over",over],["s-left",Math.max(t.left,0)]].map(([c,v])=>`<i class="${c}" style="width:${ww(v).toFixed(2)}%"></i>`).join("");
+  $("bar").innerHTML=[["s-fix",t.fixed],["s-sav",toSav],["s-sp",spentIn],["s-over",over],["s-left",Math.max(t.left,0)]].map(([c,v])=>`<i class="${c}" style="width:${ww(v).toFixed(2)}%"></i>`).join("");
+  const cover=$("coverBtn");
+  cover.hidden=!(t.left<0&&ph!=="fut"&&!untracked&&!sample);
+  if(!cover.hidden){cover.dataset.amt=String(Math.round(-t.left*100)/100);cover.textContent=`Paėmiau ${eur(-t.left)} iš santaupų`}
   $("meter").querySelector(".tick")?.remove();
   if(isCur&&total>0&&t.free>0){
-    const p=ww(t.fixed+t.sav+t.free*now.getDate()/days);
+    const p=ww(t.fixed+toSav+t.free*now.getDate()/days);
     const tk=document.createElement("div");tk.className="tick"+(p>75?" r":"");tk.style.left=p.toFixed(2)+"%";
     tk.innerHTML="<span>šiandien pagal planą</span>";$("meter").appendChild(tk);
   }
-  $("legend").innerHTML=[["s-fix","Fiksuotos",t.fixed],["s-sav","Taupymas",t.sav],["s-sp","Išleista",t.spent],["s-left","Liko",Math.max(t.left,0)]].map(([c,l,v])=>`<li><i class="${c}"></i>${l}<b>${eur(v)}</b></li>`).join("");
-  $("sum").textContent=`${eur(t.inc)} pajamos − ${eur(t.fixed)} fiksuotos − ${eur(t.sav)} taupymas = ${eur(t.free)} laisvai išleisti`;
-  renderFlow(t,days,ph);renderCats(t);renderList();renderAdvice(t);
+  $("legend").innerHTML=[["s-fix","Sąskaitos",t.fixed],["s-sav","Taupymas",toSav],["s-sp","Išleista",t.spent],["s-left","Liko",Math.max(t.left,0)]].map(([c,l,v])=>`<li><i class="${c}"></i>${l}<b>${eur(v)}</b></li>`).join("");
+  $("sum").textContent=`${eur(t.inc)} pajamos${t.take?` + ${eur(t.take)} iš santaupų`:""} − ${eur(t.fixed)} sąskaitos − ${eur(toSav)} taupymas = ${eur(t.free)} laisvai išleisti`;
+  renderFlow(t,days,ph);renderCats(t);renderList();renderAdvice(t);renderBills();
+  if(document.activeElement!==$("stash"))$("stash").value=nv(stashVal());
 }
 
+/* ---------- Bills page ---------- */
+let payingIdx=-1;
+const paidFmt=new Intl.DateTimeFormat("lt-LT",{month:"long",day:"numeric"});
+const fmtPaid=s=>{const [y,m,d]=s.split("-").map(Number);return paidFmt.format(new Date(y,m-1,d))};
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function renderBills(){
+  const ph=phase(),isCur=ph==="cur",td=now.getDate();
+  const items=month.fixed.map((f,i)=>({f,i})).filter(x=>x.f.n||billAmt(x.f)>0);
+  const paid=items.filter(x=>x.f.paid),open=items.filter(x=>!x.f.paid);
+  const left=open.reduce((s,x)=>s+billAmt(x.f),0),total=items.reduce((s,x)=>s+billAmt(x.f),0);
+  $("billLbl").textContent=open.length?`Liko sumokėti ${MA[view.m]}`:`Viskas sumokėta ${MA[view.m]}`;
+  $("billLeft").textContent=eur(left);
+  $("billCount").textContent=items.length?`Sumokėta ${paid.length} iš ${items.length} · ${eur(total-left)} iš ${eur(total)}`:"Sąskaitų dar nėra";
+  $("billBar").style.width=(items.length?paid.length/items.length*100:0).toFixed(1)+"%";
+  if(isCur)$("billDot").hidden=!open.some(x=>+x.f.day&&x.f.day<td);
+  open.sort((a,b)=>(a.f.day||99)-(b.f.day||99));
+  paid.sort((a,b)=>a.f.paid<b.f.paid?-1:1);
+  const row=({f,i})=>{
+    let sub="",cls="bill";
+    if(f.paid){cls+=" paid";sub=`Sumokėta ${fmtPaid(f.paid)}`}
+    else{
+      const d=+f.day;
+      if(isCur&&d&&d<td){cls+=" late";sub=`Vėluoja: reikėjo iki ${d} d.`}
+      else if(ph==="past"){cls+=" late";sub="Liko nesumokėta"}
+      else if(isCur&&d===td)sub="Mokėti šiandien";
+      else sub=d?`Mokėti iki ${d} d.`:"Mokėjimo diena nenurodyta";
+    }
+    if(f.v)sub+=f.paid?"":" · suma kinta";
+    if(f.once){cls+=" once";sub+=" · vienkartinis"}
+    const amt=f.v&&!f.paid?`≈ ${eur(+f.a||0)}<small>apytiksliai</small>`:`${eur(billAmt(f))}${f.v&&f.paid&&+f.act!==+f.a?`<small>planuota ${eur(+f.a||0)}</small>`:""}`;
+    let h=`<div class="${cls}"><button type="button" class="chkb" data-pay="${i}" aria-pressed="${!!f.paid}" aria-label="${f.paid?"Atžymėti":"Pažymėti sumokėta"}: ${esc(f.n||"sąskaita")}">${CHECK}</button><div class="bmain"><b>${esc(f.n||"Be pavadinimo")}</b><small>${sub}</small></div><div class="bamt">${amt}</div>${f.once?`<button type="button" class="del" data-rmonce="${i}" aria-label="Pašalinti">×</button>`:""}`;
+    if(payingIdx===i&&!f.paid)h+=`<div class="bpay"><input type="text" id="payAmt" inputmode="decimal" value="${nv(f.a)}" aria-label="Tikra suma, €" placeholder="Tikra suma, €"><button type="button" class="btn" data-confirm="${i}">Sumokėjau</button><button type="button" class="btn ghost" data-cancel="1">Atšaukti</button></div>`;
+    return h+"</div>";
+  };
+  let h="";
+  if(!items.length)h=`<p class="empty">Šiam mėnesiui sąskaitų nėra. Pridėk jas skiltyje <a href="#planas">„Planas“</a> arba vienkartinį mokėjimą žemiau.</p>`;
+  if(open.length)h+=`<div class="bhead">Reikia sumokėti</div>`+open.map(row).join("");
+  if(paid.length)h+=`<div class="bhead">Sumokėta</div>`+paid.map(row).join("");
+  $("billList").innerHTML=h;
+  if(payingIdx>=0){const pa=$("payAmt");if(pa&&document.activeElement!==pa){pa.focus();pa.select()}}
+  renderIncomes();renderSavings();
+}
+
+/* Incomes of this month: tick when received and type the real amount. */
+let gettingIdx=-1;
+function renderIncomes(){
+  const ph=phase(),isCur=ph==="cur",td=now.getDate();
+  const items=month.incomes.map((f,i)=>({f,i})).filter(x=>x.f.n||(+x.f.a||0)>0);
+  const got=items.filter(x=>x.f.got).reduce((s,x)=>s+incAmt(x.f),0),all=items.reduce((s,x)=>s+incAmt(x.f),0);
+  $("incSum").textContent=items.length?`Gauta ${eur(got)} iš ${eur(all)}`:"";
+  if(!items.length){$("incList").innerHTML=untracked?"":`<p class="empty">Pajamų šiam mėnesiui nėra. Pridėk jas skiltyje <a href="#planas">„Planas“</a>.</p>`;return}
+  const sorted=[...items].sort((a,b)=>(a.f.got?1:0)-(b.f.got?1:0)||(a.f.day||1)-(b.f.day||1));
+  $("incList").innerHTML=sorted.map(({f,i})=>{
+    let cls="bill",sub;
+    const d=+f.day||1;
+    if(f.got){cls+=" paid";sub=`Gauta ${fmtPaid(f.got)}`}
+    else if(isCur&&d<=td)sub=`Turėjo ateiti ${d} d. Pažymėk, kai gausi`;
+    else if(ph==="past")sub="Nepažymėta, ar gauta";
+    else sub=`Laukiama ${d} d.`;
+    const amt=f.got&&incAmt(f)!==(+f.a||0)?`${eur(incAmt(f))}<small>planuota ${eur(+f.a||0)}</small>`:eur(incAmt(f));
+    let h=`<div class="${cls}"><button type="button" class="chkb" data-got="${i}" aria-pressed="${!!f.got}" aria-label="${f.got?"Atžymėti":"Pažymėti gauta"}: ${esc(f.n||"pajamos")}">${CHECK}</button><div class="bmain"><b>${esc(f.n||"Pajamos")}</b><small>${sub}</small></div><div class="bamt">${amt}</div>`;
+    if(gettingIdx===i&&!f.got)h+=`<div class="bpay"><input type="text" id="gotAmt" inputmode="decimal" value="${nv(f.a)}" aria-label="Gauta suma, €" placeholder="Gauta suma, €"><button type="button" class="btn" data-gotok="${i}">Gavau</button><button type="button" class="btn ghost" data-gotno="1">Atšaukti</button></div>`;
+    return h+"</div>";
+  }).join("");
+  if(gettingIdx>=0){const ga=$("gotAmt");if(ga&&document.activeElement!==ga){ga.focus();ga.select()}}
+}
+
+/* This month's transfer to savings: tick when done, with the real amount. */
+let savingOpen=false;
+function renderSavings(){
+  const st=stashVal(),take=sumK(month,"take"),put=sumK(month,"save");
+  $("stashSum").textContent=untracked?"":`Santaupose: ${eur(st)}`;
+  if(untracked){$("savList").innerHTML="";return}
+  const planned=+month.savings||0,done=!!month.savDone;
+  let sub=done?`Pervesta ${fmtPaid(month.savDone)}`:planned?"Dar nepervesta":"Taupymo suma plane nenustatyta";
+  const amt=done&&savEff(month)!==planned?`${eur(savEff(month))}<small>planuota ${eur(planned)}</small>`:eur(done?savEff(month):planned);
+  let h=`<div class="bill${done?" paid":""}"><button type="button" class="chkb" id="savChk" aria-pressed="${done}" aria-label="${done?"Atžymėti":"Pažymėti pervesta"}: taupymas">${CHECK}</button><div class="bmain"><b>Pervesti į santaupas</b><small>${sub}</small></div><div class="bamt">${amt}</div>`;
+  if(savingOpen&&!done)h+=`<div class="bpay"><input type="text" id="savAmt" inputmode="decimal" value="${nv(planned)}" aria-label="Pervesta suma, €" placeholder="Pervesta suma, €"><button type="button" class="btn" id="savOk">Pervedžiau</button><button type="button" class="btn ghost" id="savNo">Atšaukti</button></div>`;
+  h+="</div>";
+  if(take||put)h+=`<p class="hint">Šį mėnesį${take?` paimta iš santaupų ${eur(take)}`:""}${take&&put?",":""}${put?` papildomai įdėta ${eur(put)}`:""}.</p>`;
+  $("savList").innerHTML=h;
+  if(savingOpen){const sa=$("savAmt");if(sa&&document.activeElement!==sa){sa.focus();sa.select()}}
+}
+function confirmSav(){
+  const v=num($("savAmt")?.value);
+  if(!(v>=0)){$("savAmt")?.focus();return}
+  beginEdit();
+  month.savDone=payDate();month.savAct=Math.round(v*100)/100;savingOpen=false;
+  saveMonth();render();renderPlan();
+}
+$("savList").addEventListener("click",ev=>{
+  if(ev.target.closest("#savChk")){
+    beginEdit();
+    if(month.savDone){delete month.savDone;delete month.savAct;savingOpen=false;saveMonth();render();renderPlan()}
+    else{savingOpen=true;render()}
+    return;
+  }
+  if(ev.target.closest("#savOk")){confirmSav();return}
+  if(ev.target.closest("#savNo")){savingOpen=false;render()}
+});
+$("savList").addEventListener("keydown",ev=>{if(ev.target.id==="savAmt"&&ev.key==="Enter"){ev.preventDefault();confirmSav()}});
+$("coverBtn").addEventListener("click",()=>{
+  const a=+$("coverBtn").dataset.amt;if(!(a>0))return;
+  beginEdit();
+  month.entries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),a,c:TAKE,t:"Trūkstamai sumai padengti",d:payDate(),ts:Date.now(),k:"take"});
+  saveMonth();render();renderPlan();status(`Įrašyta: paimta ${eur(a)} iš santaupų.`);
+});
+function confirmGot(i){
+  const v=num($("gotAmt")?.value);
+  if(!(v>=0)){$("gotAmt")?.focus();return}
+  beginEdit();
+  const f=month.incomes[i];if(!f)return;
+  f.got=payDate();f.act=Math.round(v*100)/100;gettingIdx=-1;
+  saveMonth();render();
+}
+$("incList").addEventListener("click",ev=>{
+  const g=ev.target.closest("[data-got]"),ok=ev.target.closest("[data-gotok]"),no=ev.target.closest("[data-gotno]");
+  if(g){
+    beginEdit();
+    const i=+g.dataset.got,f=month.incomes[i];if(!f)return;
+    if(f.got){delete f.got;delete f.act;gettingIdx=-1;saveMonth();render()}
+    else{gettingIdx=i;payingIdx=-1;render()}
+    return;
+  }
+  if(ok){confirmGot(+ok.dataset.gotok);return}
+  if(no){gettingIdx=-1;render()}
+});
+$("incList").addEventListener("keydown",ev=>{if(ev.target.id==="gotAmt"&&ev.key==="Enter"){ev.preventDefault();confirmGot(gettingIdx)}});
+$("startTrack").addEventListener("click",()=>{startTracking();status(`${MN[view.m]} pradėtas pagal dabartinį planą.`)});
+function payDate(){return phase()==="cur"?todayStr:`${view.y}-${pad(view.m+1)}-${pad(dim(view.y,view.m))}`}
+$("billList").addEventListener("click",ev=>{
+  const p=ev.target.closest("[data-pay]"),c=ev.target.closest("[data-confirm]"),x=ev.target.closest("[data-cancel]"),r=ev.target.closest("[data-rmonce]");
+  if(p){
+    beginEdit();
+    const i=+p.dataset.pay,f=month.fixed[i];if(!f)return;
+    if(f.paid){delete f.paid;delete f.act;payingIdx=-1}
+    else if(f.v){payingIdx=i;render();return}
+    else f.paid=payDate();
+    saveMonth();render();return;
+  }
+  if(c){confirmPay(+c.dataset.confirm);return}
+  if(x){payingIdx=-1;render();return}
+  if(r){beginEdit();month.fixed.splice(+r.dataset.rmonce,1);payingIdx=-1;saveMonth();render();renderPlan()}
+});
+$("billList").addEventListener("keydown",ev=>{if(ev.target.id==="payAmt"&&ev.key==="Enter"){ev.preventDefault();confirmPay(payingIdx)}});
+function confirmPay(i){
+  const v=num($("payAmt")?.value);
+  if(!(v>=0)){$("payAmt")?.focus();return}
+  beginEdit();
+  const f=month.fixed[i];if(!f)return;
+  f.paid=payDate();f.act=Math.round(v*100)/100;payingIdx=-1;
+  saveMonth();render();
+}
+$("onceForm").addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const n=$("onceN").value.trim(),a=num($("onceA").value),d=Math.round(num($("onceD").value));
+  if(!n){$("onceErr").textContent="Įrašyk pavadinimą.";$("onceN").focus();return}
+  if(!(a>0)){$("onceErr").textContent="Įrašyk sumą, pvz. 120.";$("onceA").focus();return}
+  beginEdit();
+  const o={n,a:Math.round(a*100)/100,once:true};if(d>=1)o.day=Math.min(31,d);
+  month.fixed.push(o);
+  $("onceErr").textContent="";$("onceN").value="";$("onceA").value="";$("onceD").value="";
+  saveMonth();render();
+});
+
 function renderFlow(t,days,ph){
-  const got=month.incomes.filter(f=>(+f.a||0)>0&&received(f)).reduce((s,f)=>s+(+f.a||0),0)+t.extra;
+  const got=month.incomes.filter(f=>received(f)).reduce((s,f)=>s+incAmt(f),0)+t.extra;
   const wait=t.planned+t.extra-got;
   $("flowTot").innerHTML=`Gauta <b>${eur(got)}</b>${wait>0?` · laukiama <b>${eur(wait)}</b>`:""} · išleista <b>${eur(t.spent)}</b>`;
-  const marks=[...month.incomes.filter(f=>(+f.a||0)>0).map(f=>({n:f.n||"Pajamos",a:+f.a,day:Math.min(Math.max(+f.day||1,1),days),pend:!received(f)})),
-    ...month.entries.filter(e=>e.k==="in").map(e=>({n:e.c,a:+e.a,day:+String(e.d).slice(8,10),pend:false}))];
+  const marks=[...month.incomes.filter(f=>incAmt(f)>0).map(f=>{const gd=f.got&&f.got.slice(0,7)===`${view.y}-${pad(view.m+1)}`?+f.got.slice(8,10):0;return{n:f.n||"Pajamos",a:incAmt(f),day:Math.min(Math.max(gd||+f.day||1,1),days),pend:!received(f)}}),
+    ...month.entries.filter(e=>e.k==="in"||e.k==="take").map(e=>({n:e.k==="take"?"Iš santaupų":e.c,a:+e.a,day:+String(e.d).slice(8,10),pend:false}))];
   let lastP=-99,lv=0;
   $("flIn").innerHTML=marks.sort((a,b)=>a.day-b.day).map(m=>{
     const p=(m.day-.5)/days*100;
     lv=p-lastP<30?1-lv:0;lastP=p;
     return `<div class="mk${m.pend?" pend":""}${p>70?" r":""}" style="left:${p.toFixed(2)}%"><span style="top:${lv*40}px">${esc(m.n)}<small>${eur(m.a)} · ${m.day} d.</small></span></div>`}).join("");
   const per=Array(days).fill(0);
-  for(const e of month.entries)if(e.k!=="in"){const dd=+String(e.d).slice(8,10);if(dd>=1&&dd<=days)per[dd-1]+=+e.a||0}
+  for(const e of month.entries)if(!e.k){const dd=+String(e.d).slice(8,10);if(dd>=1&&dd<=days)per[dd-1]+=+e.a||0}
   const mx=Math.max(...per,1);
   const cols=`repeat(${days},minmax(0,1fr))`;
   $("flOut").style.gridTemplateColumns=cols;$("flDays").style.gridTemplateColumns=cols;
@@ -530,7 +843,7 @@ function renderFlow(t,days,ph){
 }
 
 function renderCats(t){
-  const by={};for(const e of month.entries)if(e.k!=="in")by[e.c]=(by[e.c]||0)+(+e.a||0);
+  const by={};for(const e of month.entries)if(!e.k)by[e.c]=(by[e.c]||0)+(+e.a||0);
   const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);
   if(!rows.length){$("catList").innerHTML=`<p class="empty">Kol kas išlaidų nėra.</p>`;return}
   const mx=rows[0][1];
@@ -545,8 +858,9 @@ function renderList(){
   const LIM=12,shown=showAll?es:es.slice(0,LIM);
   for(const e of shown){
     if(e.d!==cur){cur=e.d;const [y,m,dd]=String(e.d).split("-").map(Number);const s=dayFmt.format(new Date(y,m-1,dd));html+=`<div class="day">${esc(s.charAt(0).toUpperCase()+s.slice(1))}</div>`}
-    const inn=e.k==="in";
-    html+=`<div class="ent"><div><span class="c">${esc(e.c)}</span>${e.t?`<span class="n">${esc(e.t)}</span>`:""}</div><b class="${inn?"in":""}">${inn?"+":""}${eur(+e.a||0)}</b><button class="del" data-id="${esc(e.id)}" aria-label="Ištrinti">×</button></div>`;
+    const cls=e.k==="in"?"in":e.k==="take"?"tk":e.k==="save"?"sv":"";
+    const sign=e.k==="in"||e.k==="take"?"+":e.k==="save"?"→ ":"";
+    html+=`<div class="ent"><div><span class="c">${esc(e.c)}</span>${e.t?`<span class="n">${esc(e.t)}</span>`:""}</div><b class="${cls}">${sign}${eur(+e.a||0)}</b><button class="del" data-id="${esc(e.id)}" aria-label="Ištrinti">×</button></div>`;
   }
   if(es.length>LIM)html+=`<button class="btn ghost more" type="button" id="moreBtn">${showAll?"Rodyti mažiau":`Rodyti visus (${es.length})`}</button>`;
   $("list").innerHTML=html;
@@ -556,7 +870,7 @@ function renderAdvice(t){
   if(!t.inc){$("rules").innerHTML=`<p class="empty">Įvesk pajamas plane, ir čia pamatysi, kaip jas paskirstyti.</p>`;$("tips").innerHTML="";return}
   const pc=v=>Math.round(v/t.inc*100);
   const nd=t.fixed+t.needs;
-  const R=[["Būtinos išlaidos",nd,50,"max","Fiksuotos + maistas, transportas, namai, sveikata"],["Norai",t.wants,30,"max","Kavinės, pramogos, drabužiai, dovanos, kita"],["Taupymas",t.sav,20,"min","Kiek atidedi per mėnesį"]];
+  const R=[["Būtinos išlaidos",nd,50,"max","Sąskaitos + maistas, transportas, namai, sveikata"],["Norai",t.wants,30,"max","Kavinės, pramogos, drabužiai, dovanos, kita"],["Taupymas",t.sav,20,"min","Kiek atidedi per mėnesį"]];
   $("rules").innerHTML=R.map(([n,v,tg,mode,ex])=>{
     const p=pc(v),bad=mode==="max"?p>tg:p<tg;
     return `<div class="rule${bad?" bad":""}"><span><b style="color:var(--ink)">${n}</b></span><b>${eur(v)} · ${p} %</b><div class="tr"><i style="width:${Math.min(p,100)}%"></i><em style="left:${tg}%" title="tikslas ${tg} %"></em></div><small>${ex}. Tikslas: ${mode==="max"?"iki":"bent"} ${tg} % (${eur(t.inc*tg/100)})</small></div>`}).join("");
@@ -582,14 +896,21 @@ function renderAdvice(t){
 function rowHtml(list,f,i){
   const n=`<input type="text" id="${list}n${i}" data-l="${list}" data-i="${i}" data-f="n" value="${esc(f.n||"")}" aria-label="Pavadinimas">`;
   const a=`<input type="text" id="${list}a${i}" inputmode="decimal" data-l="${list}" data-i="${i}" data-f="a" value="${nv(f.a)}" placeholder="0" aria-label="Suma, €">`;
-  const d=list==="incomes"?`<input type="text" id="${list}d${i}" inputmode="numeric" maxlength="2" data-l="${list}" data-i="${i}" data-f="day" value="${+f.day||""}" aria-label="Mėnesio diena">`:"";
-  return `<div class="fx${list==="incomes"?" inc":""}">${n}${a}${d}<button class="del" type="button" data-rm="${i}" data-l="${list}" aria-label="Pašalinti eilutę">×</button></div>`;
+  const del=`<button class="del" type="button" data-rm="${i}" data-l="${list}" aria-label="Pašalinti eilutę">×</button>`;
+  if(list==="incomes"){
+    const d=`<input type="text" id="${list}d${i}" inputmode="numeric" maxlength="2" data-l="${list}" data-i="${i}" data-f="day" value="${+f.day||""}" aria-label="Mėnesio diena">`;
+    return `<div class="fx inc">${n}${a}${d}${del}</div>`;
+  }
+  const d=`<label class="dlab"><span>iki</span><input type="text" id="${list}d${i}" inputmode="numeric" maxlength="2" data-l="${list}" data-i="${i}" data-f="day" value="${+f.day||""}" placeholder="–" aria-label="Mokėti iki mėnesio dienos"><span>d.</span></label>`;
+  const v=`<label class="vchk"><input type="checkbox" id="${list}v${i}" data-l="${list}" data-i="${i}" data-f="v"${f.v?" checked":""}>Kintama</label>`;
+  return `<div class="fx bl">${n}${a}${d}${v}${del}</div>`;
 }
 function renderPlan(){
   $("sav").value=nv(month.savings);
   $("stash").value=nv(stashVal());
   $("planTitle").textContent=`Mėnesio planas: ${MA[view.m]}`;
-  for(const l of ["incomes","fixed"])$(l).innerHTML=month[l].map((f,i)=>rowHtml(l,f,i)).join("");
+  $("incomes").innerHTML=month.incomes.map((f,i)=>rowHtml("incomes",f,i)).join("");
+  $("fixed").innerHTML=month.fixed.map((f,i)=>f.once?"":rowHtml("fixed",f,i)).join("");
 }
 
 document.querySelectorAll("input[name=kind]").forEach(r=>r.addEventListener("change",renderCatsPick));
@@ -601,10 +922,11 @@ $("addForm").addEventListener("submit",ev=>{
   const dt=$("date").value||todayStr;
   const [y,m]=dt.split("-").map(Number);
   if(y!==view.y||m-1!==view.m){$("err").textContent=`Data turi būti ${MA[view.m]}. Kitam mėnesiui pirmiau perjunk mėnesį viršuje.`;return}
-  if(sample)leaveSample();
+  beginEdit();
   $("err").textContent="";
   const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),a:Math.round(a*100)/100,c:document.querySelector("input[name=cat]:checked").value,t:$("memo").value.trim(),d:dt,ts:Date.now()};
   if(kind()==="in")e.k="in";
+  else if(kind()==="sav")e.k=e.c===TAKE?"take":"save";
   month.entries.push(e);
   $("amt").value="";$("memo").value="";
   saveMonth();render();$("amt").focus();
@@ -625,18 +947,20 @@ $("undo").addEventListener("click",()=>{
 });
 
 $("sav").addEventListener("input",()=>{
-  if(sample)leaveSample();
+  beginEdit();
   month.savings=Math.max(0,num($("sav").value)||0);render();savePlanSoon();
 });
 $("stash").addEventListener("input",()=>{
-  if(sample)leaveSample();
-  plan={...(plan||{}),stash:Math.max(0,num($("stash").value)||0)};render();
+  beginEdit();
+  /* You type the balance you have now; the base is what remains after this app's own transfers. */
+  const typed=Math.max(0,num($("stash").value)||0);
+  plan={...(plan||{}),stash:Math.round((typed-savDerived())*100)/100};render();
   clearTimeout(stashT);stashT=setTimeout(()=>{stashT=0;writeDoc("plan",plan)},600);
 });
-function setSav(v){if(sample)leaveSample();month.savings=v;$("sav").value=nv(v);render();savePlanSoon()}
+function setSav(v){beginEdit();month.savings=v;$("sav").value=nv(v);render();savePlanSoon()}
 $("quick").addEventListener("click",ev=>{
   const b=ev.target.closest("[data-p]");if(!b)return;
-  if(sample)leaveSample();
+  beginEdit();
   const t=totals();
   if(!t.inc){status("Pirmiausia įvesk pajamas.");$("incomesa0")?.focus();return}
   setSav(Math.round(t.inc*b.dataset.p/100));
@@ -647,48 +971,68 @@ for(const l of ["incomes","fixed"]){
   $(l).addEventListener("input",ev=>{
     const el=ev.target,i=+el.dataset.i;if(isNaN(i))return;
     const v=el.value,f=el.dataset.f;
-    if(sample)leaveSample();
-    if(!month[l][i])return;
-    if(f==="day"){const dn=Math.round(num(v));if(!(dn>=1))return;month[l][i].day=Math.min(31,dn)}
-    else month[l][i][f]=f==="n"?v:Math.max(0,num(v)||0);
+    beginEdit();
+    const row=month[l][i];if(!row)return;
+    if(f==="v"){if(el.checked)row.v=true;else{delete row.v;delete row.act}}
+    else if(f==="day"){
+      const dn=Math.round(num(v));
+      if(dn>=1)row.day=Math.min(31,dn);
+      else if(l==="fixed"&&v.trim()==="")delete row.day;
+      else return;
+    }
+    else row[f]=f==="n"?v:Math.max(0,num(v)||0);
     render();savePlanSoon();
   });
+  $(l).addEventListener("change",ev=>{if(ev.target.dataset.f==="v")ev.target.dispatchEvent(new Event("input",{bubbles:true}))});
   $(l).addEventListener("click",ev=>{
     const b=ev.target.closest("[data-rm]");if(!b)return;
-    if(sample)leaveSample();
+    beginEdit();
     month[l].splice(+b.dataset.rm,1);renderPlan();render();savePlanSoon();
   });
 }
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{
   const l=b.dataset.add;
-  if(sample)leaveSample();
+  beginEdit();
   month[l].push(l==="incomes"?{n:"",a:0,day:15}:{n:"",a:0});renderPlan();render();
   $(l+"n"+(month[l].length-1)).focus();
 }));
-$("startBtn").addEventListener("click",()=>{startFresh();$("planSec").scrollIntoView({behavior:"smooth"});$("incomesa0")?.focus({preventScroll:true})});
+$("startBtn").addEventListener("click",()=>{startFresh();go("planas");setTimeout(()=>{$("planSec").scrollIntoView();$("incomesa0")?.focus({preventScroll:true})},50)});
 $("clearPlan").addEventListener("click",()=>{startFresh();$("incomesa0")?.focus()});
 $("prev").addEventListener("click",()=>{flushPending();view.m--;if(view.m<0){view.m=11;view.y--}$("date").value=`${view.y}-${pad(view.m+1)}-01`;load()});
 $("next").addEventListener("click",()=>{if(keyOf(view.y,view.m)>=curKey)return;flushPending();view.m++;if(view.m>11){view.m=0;view.y++}
   $("date").value=keyOf(view.y,view.m)===curKey?todayStr:`${view.y}-${pad(view.m+1)}-01`;load()});
 
+/* ---------- Pages: one view at a time, routed on the hash so the phone's back button works ---------- */
 const tabBtns=[...document.querySelectorAll("[data-go]")];
 const smooth=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
-let navLock=0;
-function markTab(id){tabBtns.forEach(b=>{const on=b.dataset.go===id;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})}
+const VIEWS=["pradzia","saskaitos","islaidos","planas"];
+let curView="";
+function showView(name,focusAdd){
+  if(!VIEWS.includes(name))name="pradzia";
+  if(name!==curView){
+    document.querySelectorAll(".view").forEach(v=>{v.hidden=v.dataset.view!==name});
+    curView=name;payingIdx=-1;gettingIdx=-1;savingOpen=false;
+    if(name==="saskaitos"&&month)renderBills();
+    window.scrollTo(0,0);
+  }
+  tabBtns.forEach(b=>{
+    const on=focusAdd?b.dataset.go==="prideti":b.dataset.go===name;
+    b.classList.toggle("on",on);
+    if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  if(focusAdd){$("addForm").scrollIntoView({behavior:smooth,block:"start"});setTimeout(()=>$("amt").focus({preventScroll:true}),smooth==="smooth"?350:0)}
+}
+function go(name){
+  const h="#"+name;
+  if(location.hash!==h)location.hash=h;else showView(name);
+}
 tabBtns.forEach(b=>b.addEventListener("click",()=>{
-  const id=b.dataset.go,el=$(id);if(!el)return;
-  markTab(id);navLock=Date.now();
-  el.scrollIntoView({behavior:smooth,block:"start"});
-  if(id==="addForm")setTimeout(()=>$("amt").focus({preventScroll:true}),smooth==="smooth"?450:0);
+  const g=b.dataset.go;
+  if(g==="prideti"){if(curView!=="pradzia")go("pradzia");showView("pradzia",true);return}
+  go(g);
 }));
-const secObs=new IntersectionObserver(es=>{
-  if(Date.now()-navLock<900)return;
-  const vis=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];
-  if(vis)markTab(vis.target.id);
-},{rootMargin:"-30% 0px -60% 0px"});
-document.querySelectorAll("[data-sec]").forEach(s=>secObs.observe(s));
-$("list").closest("section").id="secList";
-markTab("secTop");
+window.addEventListener("hashchange",()=>showView(location.hash.slice(1)));
+showView(location.hash.slice(1));
 
 /* ---------- Backup and restore ---------- */
 const META="budget-meta:lastBackup";
@@ -759,7 +1103,7 @@ async function applyRestore(){
   view={y:now.getFullYear(),m:now.getMonth()};
   await load();showBackupInfo();
   status("Duomenys atkurti iš kopijos.");
-  $("secTop").scrollIntoView({behavior:smooth});
+  go("pradzia");
 }
 $("addForm").addEventListener("submit",()=>setTimeout(showBackupInfo,0));
 
