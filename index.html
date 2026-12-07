@@ -22,7 +22,8 @@
    COLOUR white / ink #101418, deep green #0f5132 slab, mint #8ee0b0 for money left, slate for quiet parts
    TYPE Manrope 800 for figures, Manrope for text
    LAYOUT laptop: slab left, quick add right; flow; categories + entries; advice; plan. phone: one column in that order */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#101418,#eef2f0);--slate:light-dark(#5b6b66,#9fb0a9);--line:light-dark(#e1e7e4,#26312d);--panel:light-dark(#f4f7f5,#161e1b);--g:#0f5132;--mint:#8ee0b0;--gi:light-dark(#0f5132,#8ee0b0);--red:light-dark(#b3261e,#ff8a80)}
+/* The chosen colour sets --g (deep), --mint (light accent) and --tint (soft text on --g); neutrals lean toward it. */
+:root{color-scheme:light dark;--g:#0f5132;--mint:#8ee0b0;--tint:#d6f5e3;--bg:light-dark(#ffffff,color-mix(in srgb,var(--g) 16%,#0b0d0e));--ink:light-dark(#101418,#eef1f3);--slate:light-dark(color-mix(in srgb,var(--g) 22%,#5a6068),color-mix(in srgb,var(--mint) 22%,#9ca2aa));--line:light-dark(color-mix(in srgb,var(--g) 10%,#e2e5e8),color-mix(in srgb,var(--g) 30%,#22262b));--panel:light-dark(color-mix(in srgb,var(--g) 5%,#fafbfc),color-mix(in srgb,var(--g) 22%,#121417));--gi:light-dark(var(--g),var(--mint));--red:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -43,7 +44,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #2
 .note p{margin:0}
 .top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:stretch;padding:0}
 .slab{background:var(--g);color:#fff;border-radius:18px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:12px}
-.slab .lbl{font-size:17px;font-weight:600;color:#d6f5e3}
+.slab .lbl{font-size:17px;font-weight:600;color:var(--tint)}
 .big{font-size:clamp(48px,8vw,84px);font-weight:800;line-height:1;letter-spacing:-.03em;white-space:nowrap;color:var(--mint)}
 .big.neg{color:#ffb4ab}
 .sub{font-size:17px;font-weight:600}
@@ -53,9 +54,9 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #2
 .bar{display:flex;height:32px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.1);border:2px solid #fff}
 .bar i{display:block;height:100%}
 .s-fix{background:rgba(255,255,255,.38)}
-.s-sav{background:repeating-linear-gradient(135deg,#fff 0 4px,#0f5132 4px 9px)}
+.s-sav{background:repeating-linear-gradient(135deg,#fff 0 4px,var(--g) 4px 9px)}
 .s-sp{background:#fff}
-.s-left{background:#8ee0b0}
+.s-left{background:var(--mint)}
 .s-over{background:#ff6b6b}
 .tick{position:absolute;top:-22px;bottom:-4px;width:0;border-left:2px dashed #fff}
 .tick span{position:absolute;top:0;left:4px;font-size:13px;font-weight:700;white-space:nowrap}
@@ -64,7 +65,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #2
 .legend li{display:flex;align-items:center;gap:8px}
 .legend i{width:14px;height:14px;border-radius:3px;border:1px solid #fff;flex:none}
 .legend b{margin-left:auto;white-space:nowrap}
-.sum{font-size:14px;margin:0;border-top:1px solid rgba(255,255,255,.25);padding-top:10px;color:#d6f5e3}
+.sum{font-size:14px;margin:0;border-top:1px solid rgba(255,255,255,.25);padding-top:10px;color:var(--tint)}
 .panel{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.5vw,26px);background:var(--bg)}
 .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .fld>span{font-size:14px;font-weight:600;color:var(--slate)}
@@ -142,8 +143,9 @@ input[type=text],input[type=number],input[type=date]{font-size:16px;height:46px;
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px;margin-bottom:12px}
 .quick button{height:40px;padding:0 12px;border:1px solid var(--line);background:var(--panel);border-radius:999px;font-weight:600;cursor:pointer;font-size:14px}
 .blk{margin-bottom:26px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;font-weight:600;z-index:5;max-width:calc(100vw - 32px)}
-.toast button{background:var(--mint);color:#101418;border:0;border-radius:8px;height:40px;padding:0 14px;font-weight:800;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;font-weight:600;z-index:5;width:min(480px,calc(100vw - 32px));box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast span{flex:1 1 auto;min-width:0;line-height:1.3}
+.toast button{flex:none;white-space:nowrap;background:var(--mint);color:#101418;border:0;border-radius:8px;height:44px;padding:0 16px;font-weight:800;cursor:pointer}
 .toast[hidden]{display:none}
 .data{padding-bottom:64px;border-top:1px solid var(--line);margin-top:8px}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 28px;align-items:start}
@@ -180,13 +182,13 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .dot{position:absolute;top:8px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
 @media(min-width:900px){.dot{left:30px;top:6px}}
 .bslab{background:var(--g);color:#fff;border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px;align-items:end;margin-bottom:18px}
-.bslab .lbl{font-size:16px;font-weight:600;color:#d6f5e3}
+.bslab .lbl{font-size:16px;font-weight:600;color:var(--tint)}
 .bbig{font-size:clamp(40px,7vw,60px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--mint);white-space:nowrap}
 .bcount{font-weight:700;margin-bottom:8px}
 .bslab .tr{background:rgba(255,255,255,.18);height:12px}
 .bslab .tr i{background:var(--mint)}
 .bill{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.bill.once{grid-template-columns:48px minmax(0,1fr) auto 44px}
+.bill.oneoff{grid-template-columns:48px minmax(0,1fr) auto 44px}
 .chkb{width:44px;height:44px;border-radius:12px;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:0}
 .chkb svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .bill.paid .chkb{background:var(--g);border-color:var(--g)}
@@ -200,7 +202,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .bpay{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding-top:6px}
 .bpay .btn{height:46px;width:auto;font-size:15px}
 .bhead{font-size:14px;font-weight:700;color:var(--slate);margin:18px 0 2px}
-.btn.cover{background:#fff;color:#0f5132;margin-top:4px}
+.btn.cover{background:#fff;color:var(--g);margin-top:4px}
 .ent b.tk{color:var(--gi)}
 .ent b.sv{color:var(--slate)}
 .inchd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-top:30px}
@@ -220,7 +222,31 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media(max-width:600px){.fx.bl{grid-template-columns:minmax(0,1fr) 5.5em 44px;row-gap:2px;padding-bottom:8px;border-bottom:1px solid var(--line)}.fx.bl>[data-f="n"]{grid-area:1/1}.fx.bl>[data-f="a"]{grid-area:1/2}.fx.bl>.del{grid-area:1/3}.fx.bl>.vchk{grid-area:2/1}.fx.bl>.dlab{grid-area:2/2/3/4}.colh.bl{display:none}.bslab{grid-template-columns:minmax(0,1fr)}.onceg{grid-template-columns:minmax(0,1fr) 6em 4.5em}}
 @media(max-width:600px){header{padding-block:16px 12px}.nav b{min-width:8em;font-size:16px}.catrow{grid-template-columns:6.5em minmax(0,1fr) auto}.fx{grid-template-columns:minmax(0,1fr) 6em 44px}.fx.inc,.colh{grid-template-columns:minmax(0,1fr) 6em 3.8em 44px}.fl-out{height:90px}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .45s ease}}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:12px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);min-height:44px}
+.sw i{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--c) 0 56%,var(--m) 56%);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.thm{padding-bottom:8px}
 </style>
+<script>
+/* Colour themes, applied before the page paints so there is no green flash. */
+window.THEMES=[
+ {id:"green",n:"Žalia",g:"#0f5132",m:"#8ee0b0",t:"#d6f5e3"},
+ {id:"blue",n:"Mėlyna",g:"#1d3f8f",m:"#9cc3ff",t:"#dbe7ff"},
+ {id:"teal",n:"Žydra",g:"#0b5560",m:"#8fe3e6",t:"#d4f6f7"},
+ {id:"purple",n:"Violetinė",g:"#4b2a7f",m:"#c9adff",t:"#ece2ff"},
+ {id:"raspberry",n:"Avietinė",g:"#8a1d4f",m:"#ffa6c9",t:"#ffe1ed"},
+ {id:"orange",n:"Oranžinė",g:"#8a3b12",m:"#ffc08a",t:"#ffe8d4"},
+ {id:"graphite",n:"Grafito",g:"#2b2f36",m:"#cfd6df",t:"#e9edf1"}
+];
+window.applyTheme=function(id){
+  var th=THEMES.filter(function(x){return x.id===id})[0]||THEMES[0],s=document.documentElement.style;
+  s.setProperty("--g",th.g);s.setProperty("--mint",th.m);s.setProperty("--tint",th.t);
+  var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",th.g);
+  return th.id;
+};
+try{applyTheme(localStorage.getItem("budget-meta:theme")||"green")}catch(e){applyTheme("green")}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -286,11 +312,13 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 
 <div class="view" data-view="saskaitos" hidden>
 <section id="secBills">
+  <h2>Sąskaitos</h2>
   <div class="bslab">
     <div><div class="lbl" id="billLbl">Liko sumokėti</div><div class="bbig" id="billLeft">0 €</div></div>
     <div class="bprog"><div class="bcount" id="billCount"></div><div class="tr"><i id="billBar"></i></div></div>
   </div>
   <div id="billList"></div>
+  <p class="hint">Netyčia pažymėjai? Bakstelėk žalią varnelę dar kartą arba apačioje atsiradusį „Atšaukti“.</p>
   <div class="inchd"><h2>Pajamos</h2><p id="incSum"></p></div>
   <div id="incListWrap">
   <p class="hint" style="margin:0 0 4px">Pažymėk, kai gauni algą ar avansą, ir įrašyk tikrą sumą: kiekvieną mėnesį ji gali būti kitokia.</p>
@@ -371,7 +399,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
     </div>
     <div>
       <div class="fld" style="margin-bottom:6px"><span>Sąskaitos ir mokesčiai (kas mėnesį)</span></div>
-      <p class="hint" style="margin:0 0 10px">Pažymėk „Kintama“, jei suma kas mėnesį skiriasi (elektra, vanduo, šildymas). Įrašyk apytikslę sumą, o tikrąją įvesi mokėdamas skiltyje „Sąskaitos“.</p>
+      <p class="hint" style="margin:0 0 10px">Pažymėk „Kintama“, jei suma kas mėnesį skiriasi (elektra, vanduo, šildymas). Įrašyk apytikslę sumą, o tikrąją įvesi mokėdamas skiltyje „Mėnuo“.</p>
       <div class="colh bl"><span>Pavadinimas</span><span>Suma, €</span><span>Mokėti</span><span></span><span></span></div>
       <div id="fixed"></div>
       <button class="btn ghost" type="button" data-add="fixed">+ Pridėti sąskaitą</button>
@@ -379,6 +407,12 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
     </div>
   </div>
   <p class="status" id="status"></p>
+</section>
+
+<section class="data thm" id="secTheme">
+  <h2>Spalva</h2>
+  <p class="hint" style="margin:0">Pasirink programėlės spalvą. Pakeitimas matomas iš karto. Ikona telefone lieka žalia.</p>
+  <div class="swatches" id="swatches" role="group" aria-label="Programėlės spalva"></div>
 </section>
 
 <section class="data" id="secData">
@@ -447,7 +481,7 @@ const SAMPLE={incomes:[{n:"Alga",a:1050,day:5,got:sd(5),act:1050},{n:"Avansas",a
 
 let db=null,uid=null,useLocal=false,sample=false;
 let view={y:now.getFullYear(),m:now.getMonth()};
-let month=null,plan=null,lastDel=null,toastT=0,planT=0,stashT=0,showAll=false;
+let month=null,plan=null,toastT=0,planT=0,stashT=0,showAll=false;
 const chains={};
 const kind=()=>document.querySelector("input[name=kind]:checked").value;
 
@@ -601,7 +635,10 @@ function totals(){
   const outs=month.entries.filter(e=>!e.k);
   const spent=outs.reduce((s,e)=>s+(+e.a||0),0);
   const needs=outs.filter(e=>NEEDS.has(e.c)).reduce((s,e)=>s+(+e.a||0),0);
-  return{planned,extra,inc,fixed,sav,take,put,free,spent,needs,wants:spent-needs,left:free-spent};
+  /* base = the planned (usual) income; recommendations use it, so one unusual month does not move the plan. */
+  const base=month.incomes.reduce((s,f)=>s+(+f.a||0),0);
+  const c=v=>Math.round(v*100)/100;
+  return{planned:c(planned),extra:c(extra),inc:c(inc),fixed:c(fixed),sav:c(sav),take:c(take),put:c(put),free:c(free),spent:c(spent),needs:c(needs),wants:c(spent-needs),left:c(free-spent),base:c(base),plannedSav:+month.savings||0};
 }
 function phase(){const k=keyOf(view.y,view.m);return k===curKey?"cur":k<curKey?"past":"fut"}
 function received(f){return !!f.got}
@@ -681,7 +718,7 @@ function renderBills(){
       else sub=d?`Mokėti iki ${d} d.`:"Mokėjimo diena nenurodyta";
     }
     if(f.v)sub+=f.paid?"":" · suma kinta";
-    if(f.once){cls+=" once";sub+=" · vienkartinis"}
+    if(f.once){cls+=" oneoff";sub+=" · vienkartinis"}
     const amt=f.v&&!f.paid?`≈ ${eur(+f.a||0)}<small>apytiksliai</small>`:`${eur(billAmt(f))}${f.v&&f.paid&&+f.act!==+f.a?`<small>planuota ${eur(+f.a||0)}</small>`:""}`;
     let h=`<div class="${cls}"><button type="button" class="chkb" data-pay="${i}" aria-pressed="${!!f.paid}" aria-label="${f.paid?"Atžymėti":"Pažymėti sumokėta"}: ${esc(f.n||"sąskaita")}">${CHECK}</button><div class="bmain"><b>${esc(f.n||"Be pavadinimo")}</b><small>${sub}</small></div><div class="bamt">${amt}</div>${f.once?`<button type="button" class="del" data-rmonce="${i}" aria-label="Pašalinti">×</button>`:""}`;
     if(payingIdx===i&&!f.paid)h+=`<div class="bpay"><input type="text" id="payAmt" inputmode="decimal" value="${nv(f.a)}" aria-label="Tikra suma, €" placeholder="Tikra suma, €"><button type="button" class="btn" data-confirm="${i}">Sumokėjau</button><button type="button" class="btn ghost" data-cancel="1">Atšaukti</button></div>`;
@@ -736,17 +773,30 @@ function renderSavings(){
   $("savList").innerHTML=h;
   if(savingOpen){const sa=$("savAmt");if(sa&&document.activeElement!==sa){sa.focus();sa.select()}}
 }
+/* Every tick, untick and one-tap action can be taken back from the bar at the bottom for a few seconds. */
+let undoFn=null;
+function offerUndo(text,fn){
+  undoFn=fn;$("toastTxt").textContent=text;$("toast").hidden=false;
+  clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").hidden=true;undoFn=null},8000);
+}
+function snapMonth(){return{k:keyOf(view.y,view.m),m:clone(month)}}
+function undoTo(s){
+  if(s.k!==keyOf(view.y,view.m))return;
+  month=s.m;payingIdx=-1;gettingIdx=-1;savingOpen=false;
+  saveMonth();render();renderPlan();
+}
 function confirmSav(){
   const v=num($("savAmt")?.value);
   if(!(v>=0)){$("savAmt")?.focus();return}
-  beginEdit();
+  beginEdit();const s=snapMonth();
   month.savDone=payDate();month.savAct=Math.round(v*100)/100;savingOpen=false;
   saveMonth();render();renderPlan();
+  offerUndo(`Pažymėta: į santaupas pervesta ${eur(month.savAct)}`,()=>undoTo(s));
 }
 $("savList").addEventListener("click",ev=>{
   if(ev.target.closest("#savChk")){
     beginEdit();
-    if(month.savDone){delete month.savDone;delete month.savAct;savingOpen=false;saveMonth();render();renderPlan()}
+    if(month.savDone){const s=snapMonth();delete month.savDone;delete month.savAct;savingOpen=false;saveMonth();render();renderPlan();offerUndo("Atžymėta: taupymas nepervestas",()=>undoTo(s))}
     else{savingOpen=true;render()}
     return;
   }
@@ -756,24 +806,27 @@ $("savList").addEventListener("click",ev=>{
 $("savList").addEventListener("keydown",ev=>{if(ev.target.id==="savAmt"&&ev.key==="Enter"){ev.preventDefault();confirmSav()}});
 $("coverBtn").addEventListener("click",()=>{
   const a=+$("coverBtn").dataset.amt;if(!(a>0))return;
-  beginEdit();
+  beginEdit();const s=snapMonth();
   month.entries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),a,c:TAKE,t:"Trūkstamai sumai padengti",d:payDate(),ts:Date.now(),k:"take"});
-  saveMonth();render();renderPlan();status(`Įrašyta: paimta ${eur(a)} iš santaupų.`);
+  saveMonth();render();renderPlan();
+  offerUndo(`Įrašyta: paimta ${eur(a)} iš santaupų`,()=>undoTo(s));
 });
 function confirmGot(i){
   const v=num($("gotAmt")?.value);
   if(!(v>=0)){$("gotAmt")?.focus();return}
   beginEdit();
   const f=month.incomes[i];if(!f)return;
+  const s=snapMonth();
   f.got=payDate();f.act=Math.round(v*100)/100;gettingIdx=-1;
   saveMonth();render();
+  offerUndo(`Pažymėta gauta: ${f.n||"pajamos"} ${eur(f.act)}`,()=>undoTo(s));
 }
 $("incList").addEventListener("click",ev=>{
   const g=ev.target.closest("[data-got]"),ok=ev.target.closest("[data-gotok]"),no=ev.target.closest("[data-gotno]");
   if(g){
     beginEdit();
     const i=+g.dataset.got,f=month.incomes[i];if(!f)return;
-    if(f.got){delete f.got;delete f.act;gettingIdx=-1;saveMonth();render()}
+    if(f.got){const s=snapMonth();delete f.got;delete f.act;gettingIdx=-1;saveMonth();render();offerUndo(`Atžymėta: ${f.n||"pajamos"} negauta`,()=>undoTo(s))}
     else{gettingIdx=i;payingIdx=-1;render()}
     return;
   }
@@ -788,14 +841,21 @@ $("billList").addEventListener("click",ev=>{
   if(p){
     beginEdit();
     const i=+p.dataset.pay,f=month.fixed[i];if(!f)return;
-    if(f.paid){delete f.paid;delete f.act;payingIdx=-1}
-    else if(f.v){payingIdx=i;render();return}
+    if(!f.paid&&f.v){payingIdx=i;gettingIdx=-1;render();return}
+    const s=snapMonth(),was=!!f.paid;
+    if(was){delete f.paid;delete f.act;payingIdx=-1}
     else f.paid=payDate();
-    saveMonth();render();return;
+    saveMonth();render();
+    offerUndo(was?`Atžymėta: ${f.n||"sąskaita"} nesumokėta`:`Pažymėta sumokėta: ${f.n||"sąskaita"}`,()=>undoTo(s));
+    return;
   }
   if(c){confirmPay(+c.dataset.confirm);return}
   if(x){payingIdx=-1;render();return}
-  if(r){beginEdit();month.fixed.splice(+r.dataset.rmonce,1);payingIdx=-1;saveMonth();render();renderPlan()}
+  if(r){
+    beginEdit();const s=snapMonth(),f=month.fixed[+r.dataset.rmonce];
+    month.fixed.splice(+r.dataset.rmonce,1);payingIdx=-1;saveMonth();render();renderPlan();
+    offerUndo(`Pašalinta: ${f?.n||"mokėjimas"}`,()=>undoTo(s));
+  }
 });
 $("billList").addEventListener("keydown",ev=>{if(ev.target.id==="payAmt"&&ev.key==="Enter"){ev.preventDefault();confirmPay(payingIdx)}});
 function confirmPay(i){
@@ -803,8 +863,10 @@ function confirmPay(i){
   if(!(v>=0)){$("payAmt")?.focus();return}
   beginEdit();
   const f=month.fixed[i];if(!f)return;
+  const s=snapMonth();
   f.paid=payDate();f.act=Math.round(v*100)/100;payingIdx=-1;
   saveMonth();render();
+  offerUndo(`Pažymėta sumokėta: ${f.n||"sąskaita"} ${eur(f.act)}`,()=>undoTo(s));
 }
 $("onceForm").addEventListener("submit",ev=>{
   ev.preventDefault();
@@ -820,7 +882,7 @@ $("onceForm").addEventListener("submit",ev=>{
 
 function renderFlow(t,days,ph){
   const got=month.incomes.filter(f=>received(f)).reduce((s,f)=>s+incAmt(f),0)+t.extra;
-  const wait=t.planned+t.extra-got;
+  const wait=Math.round((t.planned+t.extra-got)*100)/100;
   $("flowTot").innerHTML=`Gauta <b>${eur(got)}</b>${wait>0?` · laukiama <b>${eur(wait)}</b>`:""} · išleista <b>${eur(t.spent)}</b>`;
   const marks=[...month.incomes.filter(f=>incAmt(f)>0).map(f=>{const gd=f.got&&f.got.slice(0,7)===`${view.y}-${pad(view.m+1)}`?+f.got.slice(8,10):0;return{n:f.n||"Pajamos",a:incAmt(f),day:Math.min(Math.max(gd||+f.day||1,1),days),pend:!received(f)}}),
     ...month.entries.filter(e=>e.k==="in"||e.k==="take").map(e=>({n:e.k==="take"?"Iš santaupų":e.c,a:+e.a,day:+String(e.d).slice(8,10),pend:false}))];
@@ -870,25 +932,27 @@ function renderAdvice(t){
   if(!t.inc){$("rules").innerHTML=`<p class="empty">Įvesk pajamas plane, ir čia pamatysi, kaip jas paskirstyti.</p>`;$("tips").innerHTML="";return}
   const pc=v=>Math.round(v/t.inc*100);
   const nd=t.fixed+t.needs;
-  const R=[["Būtinos išlaidos",nd,50,"max","Sąskaitos + maistas, transportas, namai, sveikata"],["Norai",t.wants,30,"max","Kavinės, pramogos, drabužiai, dovanos, kita"],["Taupymas",t.sav,20,"min","Kiek atidedi per mėnesį"]];
+  const R=[["Būtinos išlaidos",nd,50,"max","Sąskaitos + maistas, transportas, namai, sveikata"],["Norai",t.wants,30,"max","Kavinės, pramogos, drabužiai, dovanos, kita"],["Taupymas",Math.round((t.sav+t.put)*100)/100,20,"min","Kiek šį mėnesį atidedi į santaupas"]];
   $("rules").innerHTML=R.map(([n,v,tg,mode,ex])=>{
     const p=pc(v),bad=mode==="max"?p>tg:p<tg;
     return `<div class="rule${bad?" bad":""}"><span><b style="color:var(--ink)">${n}</b></span><b>${eur(v)} · ${p} %</b><div class="tr"><i style="width:${Math.min(p,100)}%"></i><em style="left:${tg}%" title="tikslas ${tg} %"></em></div><small>${ex}. Tikslas: ${mode==="max"?"iki":"bent"} ${tg} % (${eur(t.inc*tg/100)})</small></div>`}).join("");
   const tips=[];
-  const rec=r10(t.inc*.2);
-  if(t.sav<rec){
-    tips.push(`<div class="tip"><h3>Siūlau taupyti ${eur(rec)} per mėnesį</h3><p>Tai 20 % tavo pajamų. Dabar atidedi ${eur(t.sav)}.${pc(nd)>50?" Būtinos išlaidos jau viršija 50 %, todėl pradėk nuo 10 % ir didink, kai galėsi.":""}</p><button class="btn" type="button" data-setsav="${pc(nd)>50?r10(t.inc*.1):rec}">Nustatyti ${eur(pc(nd)>50?r10(t.inc*.1):rec)}</button></div>`);
+  const B=t.base||t.inc,PS=t.plannedSav;
+  const rec=r10(B*.2);
+  const heavy=nd/B*100>50,low=r10(B*.1);
+  if(PS<rec){
+    tips.push(`<div class="tip"><h3>Siūlau taupyti ${eur(rec)} per mėnesį</h3><p>Tai 20 % tavo įprastų pajamų (${eur(B)}). Dabar plane atidedi ${eur(PS)}.${heavy?" Būtinos išlaidos jau viršija 50 %, todėl pradėk nuo 10 % ir didink, kai galėsi.":""}</p><button class="btn" type="button" data-setsav="${heavy&&PS<low?low:rec}">Nustatyti ${eur(heavy&&PS<low?low:rec)}</button></div>`);
   }
   const incs=month.incomes.filter(f=>(+f.a||0)>0);
-  if(t.sav>0&&incs.length){
+  if(PS>0&&incs.length){
     const pl=incs.reduce((s,f)=>s+(+f.a),0);
-    tips.push(`<div class="tip"><h3>Kiek atidėti nuo kiekvienų pajamų</h3><ul>${incs.map(f=>`<li>Gavęs <b>${esc(f.n||"pajamas")}</b> (${+f.day||1} d.): perkelk <b>${eur(Math.round(t.sav*(+f.a)/pl))}</b> į taupomąją sąskaitą</li>`).join("")}</ul><p class="hint">Swedbank programėlėje tam nustatyk periodinius mokėjimus tomis dienomis.</p></div>`);
+    tips.push(`<div class="tip"><h3>Kiek atidėti nuo kiekvienų pajamų</h3><ul>${incs.map(f=>`<li>Gavęs <b>${esc(f.n||"pajamas")}</b> (${+f.day||1} d.): perkelk <b>${eur(Math.round(PS*(+f.a)/pl))}</b> į taupomąją sąskaitą</li>`).join("")}</ul><p class="hint">Swedbank programėlėje tam nustatyk periodinius mokėjimus tomis dienomis.</p></div>`);
   }
-  const target=r10(3*(t.inc-t.sav)),st=stashVal();
-  if(st>=target)tips.push(`<div class="tip"><h3>Saugumo rezervas sukauptas</h3><p>Turi ${eur(st)}: tai daugiau nei 3 mėnesių pragyvenimas (${eur(target)}). Toliau taupyk konkretiems tikslams: atostogoms, automobiliui, būstui.</p></div>`);
-  else{
-    const mo=t.sav>0?Math.ceil((target-st)/t.sav):0;
-    tips.push(`<div class="tip"><h3>Pirmas tikslas: saugumo rezervas ${eur(target)}</h3><p>Tai 3 mėnesių pragyvenimas, jei netikėtai prireiktų pinigų. Dabar turi ${eur(st)} (${Math.round(st/target*100)} %).</p><div class="tr" style="margin-bottom:8px"><i style="width:${Math.min(100,st/target*100).toFixed(1)}%"></i></div><p>${t.sav>0?`Atidėdamas ${eur(t.sav)} per mėnesį, jį sukaupsi per <b>${mo} mėn.</b>`:"Nustatyk taupymo sumą plane, ir apskaičiuosiu, per kiek laiko jį sukaupsi."}</p></div>`);
+  const target=r10(3*(B-PS)),st=stashVal();
+  if(target>0&&st>=target)tips.push(`<div class="tip"><h3>Saugumo rezervas sukauptas</h3><p>Turi ${eur(st)}: tai daugiau nei 3 mėnesių pragyvenimas (${eur(target)}). Toliau taupyk konkretiems tikslams: atostogoms, automobiliui, būstui.</p></div>`);
+  else if(target>0){
+    const mo=PS>0?Math.ceil((target-st)/PS):0;
+    tips.push(`<div class="tip"><h3>Pirmas tikslas: saugumo rezervas ${eur(target)}</h3><p>Tai 3 mėnesių pragyvenimas, jei netikėtai prireiktų pinigų. Dabar turi ${eur(st)} (${Math.max(0,Math.round(st/target*100))} %).</p><div class="tr" style="margin-bottom:8px"><i style="width:${Math.max(0,Math.min(100,st/target*100)).toFixed(1)}%"></i></div><p>${PS>0?`Atidėdamas ${eur(PS)} per mėnesį, jį sukaupsi per <b>${mo} mėn.</b>`:"Nustatyk taupymo sumą plane, ir apskaičiuosiu, per kiek laiko jį sukaupsi."}</p></div>`);
   }
   $("tips").innerHTML=tips.join("");
 }
@@ -936,14 +1000,13 @@ $("list").addEventListener("click",ev=>{
   if(ev.target.closest("#moreBtn")){showAll=!showAll;renderList();return}
   const b=ev.target.closest("[data-id]");if(!b)return;
   const i=month.entries.findIndex(e=>e.id===b.dataset.id);if(i<0)return;
-  lastDel={e:month.entries[i],k:keyOf(view.y,view.m)};
+  const s=snapMonth(),e=month.entries[i];
   month.entries.splice(i,1);saveMonth();render();
-  $("toastTxt").textContent=`Ištrinta: ${lastDel.e.c} ${eur(lastDel.e.a)}`;$("toast").hidden=false;
-  clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").hidden=true;lastDel=null},6000);
+  offerUndo(`Ištrinta: ${e.c} ${eur(e.a)}`,()=>undoTo(s));
 });
 $("undo").addEventListener("click",()=>{
-  if(lastDel&&lastDel.k===keyOf(view.y,view.m)){month.entries.push(lastDel.e);saveMonth();render()}
-  lastDel=null;$("toast").hidden=true;
+  const f=undoFn;undoFn=null;$("toast").hidden=true;clearTimeout(toastT);
+  if(f)f();
 });
 
 $("sav").addEventListener("input",()=>{
@@ -962,8 +1025,8 @@ $("quick").addEventListener("click",ev=>{
   const b=ev.target.closest("[data-p]");if(!b)return;
   beginEdit();
   const t=totals();
-  if(!t.inc){status("Pirmiausia įvesk pajamas.");$("incomesa0")?.focus();return}
-  setSav(Math.round(t.inc*b.dataset.p/100));
+  if(!t.base){status("Pirmiausia įvesk pajamas.");$("incomesa0")?.focus();return}
+  setSav(Math.round(t.base*b.dataset.p/100));
 });
 $("tips").addEventListener("click",ev=>{const b=ev.target.closest("[data-setsav]");if(b)setSav(+b.dataset.setsav)});
 
@@ -1033,6 +1096,21 @@ tabBtns.forEach(b=>b.addEventListener("click",()=>{
 }));
 window.addEventListener("hashchange",()=>showView(location.hash.slice(1)));
 showView(location.hash.slice(1));
+
+/* ---------- Colour picker ---------- */
+let themeId="green";
+try{themeId=localStorage.getItem("budget-meta:theme")||"green"}catch(e){}
+function renderSwatches(){
+  $("swatches").innerHTML=THEMES.map(th=>`<button type="button" class="sw" data-theme="${th.id}" aria-pressed="${th.id===themeId}" style="--c:${th.g};--m:${th.m}"><i></i>${th.n}</button>`).join("");
+}
+$("swatches").addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-theme]");if(!b)return;
+  themeId=applyTheme(b.dataset.theme);
+  try{localStorage.setItem("budget-meta:theme",themeId)}catch(e){}
+  renderSwatches();
+  status(`Spalva pakeista: ${THEMES.find(x=>x.id===themeId).n}.`);
+});
+renderSwatches();
 
 /* ---------- Backup and restore ---------- */
 const META="budget-meta:lastBackup";
