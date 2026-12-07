@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mano biudžetas</title>
+<meta name="description" content="Asmeninis mėnesio biudžetas: pajamos, išlaidos, taupymas. Duomenys saugomi tik šiame įrenginyje.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f5132">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Biudžetas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, calm and exact, for one person's money
+   IDEA a pay envelope: the month's money split once, what is left shown large
+   PICTURE deep green slab with the amount left and one bar of the whole income; below it the month's cash flow by day
+   COLOUR white / ink #101418, deep green #0f5132 slab, mint #8ee0b0 for money left, slate for quiet parts
+   TYPE Manrope 800 for figures, Manrope for text
+   LAYOUT laptop: slab left, quick add right; flow; categories + entries; advice; plan. phone: one column in that order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#101418,#eef2f0);--slate:light-dark(#5b6b66,#9fb0a9);--line:light-dark(#e1e7e4,#26312d);--panel:light-dark(#f4f7f5,#161e1b);--g:#0f5132;--mint:#8ee0b0;--gi:light-dark(#0f5132,#8ee0b0);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:22px 18px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+h2{font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;font-weight:800}
+section{padding-block:32px 4px}
+.nav{display:flex;align-items:center;gap:6px}
+.nav b{min-width:9.5em;text-align:center;font-size:17px}
+button,input{font:inherit;color:inherit}
+.ib{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;cursor:pointer;font-size:20px;line-height:1}
+.ib:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #2f6fed;outline-offset:2px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.note p{margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:stretch;padding:0}
+.slab{background:var(--g);color:#fff;border-radius:18px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:12px}
+.slab .lbl{font-size:17px;font-weight:600;color:#d6f5e3}
+.big{font-size:clamp(48px,8vw,84px);font-weight:800;line-height:1;letter-spacing:-.03em;white-space:nowrap;color:var(--mint)}
+.big.neg{color:#ffb4ab}
+.sub{font-size:17px;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:14px;font-weight:600;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12)}
+.meter{position:relative;margin-top:24px}
+.bar{display:flex;height:32px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.1);border:2px solid #fff}
+.bar i{display:block;height:100%}
+.s-fix{background:rgba(255,255,255,.38)}
+.s-sav{background:repeating-linear-gradient(135deg,#fff 0 4px,#0f5132 4px 9px)}
+.s-sp{background:#fff}
+.s-left{background:#8ee0b0}
+.s-over{background:#ff6b6b}
+.tick{position:absolute;top:-22px;bottom:-4px;width:0;border-left:2px dashed #fff}
+.tick span{position:absolute;top:0;left:4px;font-size:13px;font-weight:700;white-space:nowrap}
+.tick.r span{left:auto;right:4px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:6px 16px;font-size:14px;margin:0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:3px;border:1px solid #fff;flex:none}
+.legend b{margin-left:auto;white-space:nowrap}
+.sum{font-size:14px;margin:0;border-top:1px solid rgba(255,255,255,.25);padding-top:10px;color:#d6f5e3}
+.panel{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.5vw,26px);background:var(--bg)}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld>span{font-size:14px;font-weight:600;color:var(--slate)}
+input[type=text],input[type=number],input[type=date]{font-size:16px;height:46px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;background:var(--bg);width:100%}
+.amt{font-size:30px!important;height:60px!important;font-weight:800}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px;background:var(--panel)}
+.seg label{position:relative;text-align:center}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;padding:9px 0;border-radius:9px;font-weight:700;cursor:pointer}
+.seg input:checked+span{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats label{position:relative}
+.cats input{position:absolute;opacity:0;inset:0}
+.cats span{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;background:var(--panel)}
+.cats input:checked+span{background:var(--g);color:#fff;border-color:var(--g)}
+.row2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.btn{height:50px;border:0;border-radius:12px;background:var(--g);color:#fff;font-weight:800;font-size:17px;padding:0 20px;cursor:pointer;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);width:auto;height:44px;font-size:15px}
+.err{color:var(--red);font-size:14px;min-height:1.2em;margin:6px 0 0}
+.hint{color:var(--slate);font-size:14px;margin:6px 0 0}
+.flowhd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px}
+.flowhd p{margin:0 0 14px;font-size:15px;color:var(--slate)}
+.flowhd p b{color:var(--ink);white-space:nowrap}
+.flow{border:1px solid var(--line);border-radius:18px;padding:18px clamp(12px,2vw,22px) 12px}
+.fl-in{position:relative;height:80px}
+.mk{position:absolute;bottom:0;width:0;height:100%;border-left:3px solid var(--gi)}
+.mk.pend{border-left-style:dashed;opacity:.75}
+.mk span{position:absolute;top:0;left:6px;font-size:13px;font-weight:700;white-space:nowrap;line-height:1.25}
+.mk.r span{left:auto;right:6px;text-align:right}
+.mk small{display:block;font-weight:600;color:var(--slate)}
+.axis{height:2px;background:var(--ink);margin-bottom:4px}
+.fl-out,.fl-days{display:grid;gap:2px}
+.fl-out{height:110px;align-items:start}
+.fl-out i{display:block;background:var(--ink);border-radius:0 0 3px 3px;min-height:0}
+.fl-out div{height:100%;border-radius:4px}
+.fl-out .fut{background:var(--panel)}
+.fl-out .tod{outline:2px solid var(--gi);outline-offset:1px}
+.fl-days span{font-size:13px;color:var(--slate);text-align:center;white-space:nowrap;overflow:visible}
+.fl-lab{display:flex;justify-content:space-between;font-size:13px;color:var(--slate);margin-top:6px;gap:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px}
+.catrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:15px}
+.tr{height:14px;background:var(--panel);border-radius:4px;overflow:hidden;position:relative}
+.tr i{display:block;height:100%;background:var(--g);border-radius:4px}
+.catrow b{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;min-width:5.5em}
+.catrow small{color:var(--slate);font-weight:600}
+.day{font-size:14px;font-weight:700;color:var(--slate);margin:16px 0 4px}
+.day:first-child{margin-top:0}
+.ent{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;border-bottom:1px solid var(--line);min-height:52px}
+.ent div{overflow:hidden}
+.ent .c{font-weight:700}
+.ent .n{color:var(--slate);font-size:14px;margin-left:6px}
+.ent b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ent b.in{color:var(--gi)}
+.del{width:44px;height:44px;border:0;background:transparent;color:var(--slate);font-size:22px;cursor:pointer;border-radius:10px}
+.del:hover{background:var(--panel);color:var(--red)}
+.empty{color:var(--slate);padding:14px 0}
+.adv{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule .tr{grid-column:1/-1;height:18px;overflow:visible}
+.rule .tr em{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--ink)}
+.rule b{white-space:nowrap;text-align:right}
+.rule small{color:var(--slate);font-size:14px;grid-column:1/-1}
+.rule.bad b{color:var(--red)}
+.tip{background:var(--panel);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.tip h3{font-size:17px;margin:0 0 6px}
+.tip p{margin:0 0 8px}
+.tip p:last-child{margin-bottom:0}
+.tip ul{margin:0;padding-left:18px}
+.tip .btn{margin-top:6px}
+.plan{padding-bottom:56px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) 7.5em 44px;gap:8px;margin-bottom:8px;align-items:center}
+.fx.inc{grid-template-columns:minmax(0,1fr) 7.5em 5em 44px}
+.colh{display:grid;grid-template-columns:minmax(0,1fr) 7.5em 5em 44px;gap:8px;font-size:13px;color:var(--slate);font-weight:600;margin-bottom:4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px;margin-bottom:12px}
+.quick button{height:40px;padding:0 12px;border:1px solid var(--line);background:var(--panel);border-radius:999px;font-weight:600;cursor:pointer;font-size:14px}
+.blk{margin-bottom:26px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;font-weight:600;z-index:5;max-width:calc(100vw - 32px)}
+.toast button{background:var(--mint);color:#101418;border:0;border-radius:8px;height:40px;padding:0 14px;font-weight:800;cursor:pointer}
+.toast[hidden]{display:none}
+.data{padding-bottom:64px;border-top:1px solid var(--line);margin-top:8px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 28px;align-items:start}
+.dtxt{margin:0 0 8px;max-width:60ch}
+.dbtns{display:flex;flex-direction:column;gap:10px}
+.dbtns .btn.ghost{width:100%;height:50px}
+dialog{border:0;border-radius:18px;padding:22px;max-width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 8px;font-size:20px}
+dialog p{margin:0 0 18px}
+.dlgb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlgb .btn.ghost{width:100%;height:50px}
+@media(max-width:820px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.status{font-size:13px;color:var(--slate);margin:0}
+.tabs{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+.tabs button{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:0;background:transparent;border-radius:10px;font-weight:700;font-size:15px;color:var(--slate);cursor:pointer}
+.tabs svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{background:var(--panel);color:var(--gi)}
+.tabs button:hover{color:var(--ink)}
+[data-sec]{scroll-margin-top:70px}
+.more{margin-top:12px}
+@media(max-width:899px){
+.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.tabs .wrap{padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));gap:0;overflow:visible}
+.tabs button{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;height:58px;padding:0 2px;font-size:13px}
+.tabs button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+[data-sec]{scroll-margin-top:12px}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:820px){.top,.two,.pgrid,.adv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header{padding-block:16px 12px}.nav b{min-width:8em;font-size:16px}.catrow{grid-template-columns:6.5em minmax(0,1fr) auto}.fx{grid-template-columns:minmax(0,1fr) 6em 44px}.fx.inc,.colh{grid-template-columns:minmax(0,1fr) 6em 3.8em 44px}.fl-out{height:90px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .45s ease}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Mano biudžetas</h1>
+  <div class="nav">
+    <button class="ib" id="prev" aria-label="Ankstesnis mėnuo">‹</button>
+    <b id="mname">…</b>
+    <button class="ib" id="next" aria-label="Kitas mėnuo">›</button>
+  </div>
+</header>
+</div>
+<nav class="tabs" aria-label="Skiltys"><div class="wrap" id="tabs">
+  <button type="button" data-go="secTop"><svg viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7l3-3h11"/><circle cx="16.5" cy="13.5" r="1.2"/></svg><span>Likutis</span></button>
+  <button type="button" data-go="addForm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Pridėti</span></button>
+  <button type="button" data-go="secFlow"><svg viewBox="0 0 24 24"><path d="M6 19v-8M12 19V5M18 19v-5M3 21h18"/></svg><span>Išlaidos</span></button>
+  <button type="button" data-go="secAdv"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span>Patarimai</span></button>
+  <button type="button" data-go="planSec"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Planas</span></button>
+</div></nav>
+<div class="wrap">
+
+<div class="note" id="sampleNote" hidden>
+  <p><b>Čia pavyzdys.</b> Taip atrodo mėnuo, kai jau vedi išlaidas. Įvesk savo pajamas plane apačioje arba pirmą išlaidą, ir pavyzdys išsitrins.</p>
+  <button class="btn ghost" id="startBtn">Pradėti savo</button>
+</div>
+<div class="note" id="backupNote" hidden><p id="backupNoteTxt">Seniai darei atsarginę kopiją. Išsaugok ją, kad neprarastum duomenų.</p><button class="btn ghost" type="button" id="backupNow">Išsaugoti kopiją</button></div>
+
+<div class="top" id="secTop" data-sec>
+  <div class="slab" aria-live="polite">
+    <div class="lbl" id="leftLbl">Liko išleisti</div>
+    <div class="big" id="left">0 €</div>
+    <div class="sub" id="perDay"></div>
+    <div class="pills" id="pills"></div>
+    <div class="meter" id="meter"><div class="bar" id="bar"></div></div>
+    <ul class="legend" id="legend"></ul>
+    <p class="sum" id="sum"></p>
+  </div>
+
+  <form class="panel" id="addForm" autocomplete="off" data-sec>
+    <div class="seg" role="radiogroup" aria-label="Įrašo tipas">
+      <label><input type="radio" name="kind" value="out" checked><span>Išlaida</span></label>
+      <label><input type="radio" name="kind" value="in"><span>Pajamos</span></label>
+    </div>
+    <label class="fld"><span>Suma, €</span><input class="amt" id="amt" type="text" inputmode="decimal" placeholder="0,00"></label>
+    <div class="fld"><span>Kategorija</span><div class="cats" id="cats"></div></div>
+    <div class="row2">
+      <label class="fld"><span>Pastaba (nebūtina)</span><input id="memo" type="text" maxlength="60" placeholder="pvz. Maxima"></label>
+      <label class="fld"><span>Data</span><input id="date" type="date"></label>
+    </div>
+    <button class="btn" type="submit" id="addBtn">Pridėti išlaidą</button>
+    <p class="err" id="err"></p>
+    <p class="hint" id="kindHint" hidden>Algą ir avansą įrašyk plane apačioje: jie kartojasi kas mėnesį. Čia įvesk tik papildomas pajamas, pvz. premiją ar grąžintą skolą.</p>
+  </form>
+</div>
+
+<section id="secFlow" data-sec>
+  <div class="flowhd"><h2>Mėnesio srautas</h2><p id="flowTot"></p></div>
+  <div class="flow">
+    <div class="fl-in" id="flIn"></div>
+    <div class="axis"></div>
+    <div class="fl-out" id="flOut"></div>
+    <div class="fl-days" id="flDays"></div>
+    <div class="fl-lab"><span>Viršuje: pajamos (punktyru – dar laukiamos)</span><span id="flMax"></span></div>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Kur išleidau</h2>
+    <div id="catList"></div>
+  </div>
+  <div>
+    <h2>Įrašai</h2>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section id="secAdv" data-sec>
+  <h2>Kaip paskirstyti pinigus</h2>
+  <div class="adv">
+    <div>
+      <p class="hint" style="margin:0 0 4px">Taisyklė 50/30/20: iki 50 % pajamų būtinoms išlaidoms, iki 30 % norams, bent 20 % taupymui.</p>
+      <div id="rules"></div>
+    </div>
+    <div id="tips"></div>
+  </div>
+</section>
+
+<section class="plan" id="planSec" data-sec>
+  <h2 id="planTitle">Mėnesio planas</h2>
+  <div class="note" id="fromSample" hidden><p>Sumos paimtos iš pavyzdžio. Pakeisk jas į savo arba išvalyk ir pildyk nuo nulio.</p><button class="btn ghost" type="button" id="clearPlan">Išvalyti planą</button></div>
+  <div class="pgrid">
+    <div>
+      <div class="blk">
+        <div class="fld" style="margin-bottom:6px"><span>Pajamos (į rankas) ir kurią mėnesio dieną gauni</span></div>
+        <div class="colh"><span>Pavadinimas</span><span>Suma, €</span><span>Diena</span><span></span></div>
+        <div id="incomes"></div>
+        <button class="btn ghost" type="button" data-add="incomes">+ Pridėti pajamas</button>
+      </div>
+      <div class="blk">
+        <label class="fld"><span>Kiek atidedu taupymui per mėnesį, €</span><input id="sav" type="text" inputmode="decimal" placeholder="0"></label>
+        <div class="quick" id="quick"><button type="button" data-p="10">10 %</button><button type="button" data-p="15">15 %</button><button type="button" data-p="20">20 %</button></div>
+        <label class="fld"><span>Kiek santaupų jau turiu, €</span><input id="stash" type="text" inputmode="decimal" placeholder="0"></label>
+      </div>
+    </div>
+    <div>
+      <div class="fld" style="margin-bottom:6px"><span>Fiksuotos išlaidos (kas mėnesį tos pačios)</span></div>
+      <div id="fixed"></div>
+      <button class="btn ghost" type="button" data-add="fixed">+ Pridėti eilutę</button>
+      <p class="hint">Plano pakeitimai galioja šiam ir kitiems mėnesiams. Praėjusių mėnesių planas nesikeičia.</p>
+    </div>
+  </div>
+  <p class="status" id="status"></p>
+</section>
+
+<section class="data" id="secData">
+  <h2>Atsarginė kopija</h2>
+  <div class="dgrid">
+    <div>
+      <p class="dtxt">Visi duomenys saugomi tik šiame telefone. Kartą per mėnesį išsaugok kopiją (pvz. į Google Drive ar el. paštu sau), kad jų neprarastum pakeitęs ar pametęs telefoną.</p>
+      <p class="hint" id="lastBackup">Kopija dar nedaryta.</p>
+    </div>
+    <div class="dbtns">
+      <button class="btn" type="button" id="shareBackup" hidden>Siųsti kopiją (Drive, el. paštas…)</button>
+      <button class="btn ghost" type="button" id="saveBackup">Išsaugoti kopiją į failą</button>
+      <button class="btn ghost" type="button" id="restoreBtn">Atkurti iš kopijos</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <p class="err" id="dataErr"></p>
+</section>
+</div>
+
+<dialog id="restoreDlg" aria-labelledby="dlgTitle">
+  <h3 id="dlgTitle">Atkurti duomenis iš kopijos?</h3>
+  <p id="dlgTxt"></p>
+  <div class="dlgb"><button class="btn ghost" type="button" id="dlgNo">Atšaukti</button><button class="btn" type="button" id="dlgYes">Atkurti</button></div>
+</dialog>
+
+<div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="undo" type="button">Atšaukti</button></div>
+
+<script>
+{
+const CATS={out:["Maistas","Kavinės","Transportas","Namai","Sveikata","Pramogos","Drabužiai","Dovanos","Kita"],in:["Premija","Grąžinta skola","Pardaviau","Kitos pajamos"]};
+const NEEDS=new Set(["Maistas","Transportas","Namai","Sveikata"]);
+const MN=["Sausis","Vasaris","Kovas","Balandis","Gegužė","Birželis","Liepa","Rugpjūtis","Rugsėjis","Spalis","Lapkritis","Gruodis"];
+const MA=["sausį","vasarį","kovą","balandį","gegužę","birželį","liepą","rugpjūtį","rugsėjį","spalį","lapkritį","gruodį"];
+const $=id=>document.getElementById(id);
+const fmt0=new Intl.NumberFormat("lt-LT",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+const fmt2=new Intl.NumberFormat("lt-LT",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2});
+const eur=v=>{const c=Math.round(v*100);return (c%100?fmt2:fmt0).format(c/100)};
+const r10=v=>Math.round(v/10)*10;
+const nv=v=>(+v)?String(Math.round(+v*100)/100).replace(".",","):"";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=s=>{const v=parseFloat(String(s).replace(/\s/g,"").replace(",","."));return isFinite(v)?v:NaN};
+const pad=n=>String(n).padStart(2,"0");
+const now=new Date();
+const todayStr=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const curKey=`m-${now.getFullYear()}-${pad(now.getMonth()+1)}`;
+const keyOf=(y,m)=>`m-${y}-${pad(m+1)}`;
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+const DEF_INC=[{n:"Alga",a:0,day:10},{n:"Avansas",a:0,day:28}];
+const DEF_FIX=[{n:"Nuoma / būsto paskola",a:0},{n:"Komunalinės",a:0},{n:"Telefonas ir internetas",a:0},{n:"Transportas",a:0},{n:"Prenumeratos",a:0}];
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+const sd=day=>`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(Math.min(day,now.getDate()))}`;
+const SAMPLE={incomes:[{n:"Alga",a:1050,day:5},{n:"Avansas",a:600,day:28}],savings:200,stash:900,fixed:[{n:"Nuoma",a:450},{n:"Komunalinės",a:90},{n:"Telefonas ir internetas",a:25},{n:"Transportas",a:60},{n:"Prenumeratos",a:15}],
+ entries:[{id:"s1",a:38.4,c:"Maistas",t:"Maxima",d:sd(1)},{id:"s2",a:6.8,c:"Kavinės",t:"Kava ir bandelė",d:sd(2)},{id:"s3",a:52.1,c:"Maistas",t:"Lidl",d:sd(3)},{id:"s4",a:9.5,c:"Kavinės",t:"Pietūs",d:sd(4)},{id:"s5",a:34.99,c:"Drabužiai",t:"Megztinis",d:sd(4)},{id:"s6",a:18.9,c:"Kavinės",t:"Bolt Food",d:sd(5)},{id:"s7",a:12.3,c:"Sveikata",t:"Vaistinė",d:sd(6)},{id:"s8",a:14,c:"Pramogos",t:"Kinas",d:sd(6)},{id:"s9",a:27.6,c:"Maistas",t:"Rimi",d:sd(7)},{id:"s10",a:3.2,c:"Kavinės",t:"Kava",d:sd(7)},{id:"s11",a:40,c:"Grąžinta skola",t:"Draugas grąžino",d:sd(6),k:"in"}]};
+
+let db=null,uid=null,useLocal=false,sample=false;
+let view={y:now.getFullYear(),m:now.getMonth()};
+let month=null,plan=null,lastDel=null,toastT=0,planT=0,stashT=0,showAll=false;
+const chains={};
+const kind=()=>document.querySelector("input[name=kind]:checked").value;
+
+function renderCatsPick(){
+  const k=kind();
+  $("cats").innerHTML=CATS[k].map((c,i)=>`<label><input type="radio" name="cat" value="${c}"${i===0?" checked":""}><span>${c}</span></label>`).join("");
+  $("addBtn").textContent=k==="in"?"Pridėti pajamas":"Pridėti išlaidą";
+  $("kindHint").hidden=k!=="in";
+}
+renderCatsPick();
+$("date").value=todayStr;
+
+function norm(m){
+  if(!Array.isArray(m.incomes))m.incomes=(+m.income>0)?[{n:"Alga",a:+m.income,day:10}]:clone(DEF_INC);
+  delete m.income;
+  const obj=x=>x&&typeof x==="object"&&!Array.isArray(x);
+  m.entries=(Array.isArray(m.entries)?m.entries:[]).filter(e=>obj(e)&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)&&isFinite(+e.a)).map(e=>({...e,id:String(e.id||Math.random().toString(36).slice(2)),c:String(e.c||"Kita"),t:String(e.t||"")}));
+  m.incomes=m.incomes.filter(obj);
+  m.fixed=(Array.isArray(m.fixed)?m.fixed:[]).filter(obj);
+  m.savings=+m.savings||0;
+  return m;
+}
+function blankMonth(p){return{incomes:clone(p?.incomes||DEF_INC),savings:p?.savings||0,fixed:clone(p?.fixed||DEF_FIX),entries:[]}}
+
+const PFX="budget:";
+function lsGet(k){try{const v=localStorage.getItem(PFX+k);return v?JSON.parse(v):null}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v));askPersist()}catch(e){status("Nepavyko išsaugoti telefone: atmintis pilna arba užblokuota.")}}
+let persistAsked=false;
+function askPersist(){if(persistAsked)return;persistAsked=true;try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}}
+async function readDoc(k){
+  if(useLocal)return lsGet(k);
+  const s=await db.collection("data/users/"+uid).doc(k).get();
+  return s.exists?clone(s.data()):null;
+}
+function writeDoc(k,v){
+  const body=clone(v);
+  if(useLocal){lsSet(k,body);return Promise.resolve()}
+  const ref=db.collection("data/users/"+uid).doc(k);
+  const run=()=>ref.set(body).catch(e=>{
+    if(e&&e.code==="unavailable")return new Promise(r=>setTimeout(r,800+Math.random()*800)).then(()=>ref.set(body));
+    throw e}).then(()=>status("Išsaugota")).catch(e=>status("Nepavyko išsaugoti: "+(e&&e.code==="quota_exceeded"?"vieta pilna":"bandyk dar kartą")));
+  chains[k]=(chains[k]||Promise.resolve()).then(run);
+  return chains[k];
+}
+function status(t){$("status").textContent=t}
+function saveMonth(){if(!sample)writeDoc(keyOf(view.y,view.m),month)}
+function planFromMonth(){plan={...(plan||{}),incomes:month.incomes,savings:month.savings,fixed:month.fixed}}
+function doPlanSave(){
+  planT=0;
+  saveMonth();
+  if(keyOf(view.y,view.m)>=curKey){planFromMonth();writeDoc("plan",plan)}
+}
+function savePlanSoon(){
+  if(sample)return;
+  clearTimeout(planT);
+  planT=setTimeout(doPlanSave,600);
+}
+function flushPending(){
+  if(planT){clearTimeout(planT);doPlanSave()}
+  if(stashT){clearTimeout(stashT);stashT=0;writeDoc("plan",plan)}
+}
+/* Leaving the sample keeps every plan field as shown and drops only the sample entries. */
+function leaveSample(){
+  if(!sample)return;
+  sample=false;
+  month.entries=[];delete month.stash;
+  plan={stash:SAMPLE.stash};planFromMonth();
+  $("sampleNote").hidden=true;$("fromSample").hidden=false;
+  writeDoc("plan",plan);saveMonth();render();
+}
+function startFresh(){
+  sample=false;
+  month=blankMonth(null);plan={stash:0};planFromMonth();
+  $("sampleNote").hidden=true;$("fromSample").hidden=true;
+  writeDoc("plan",plan);saveMonth();renderPlan();render();
+}
+
+async function load(){
+  const k=keyOf(view.y,view.m);
+  showAll=false;
+  status("Kraunama…");
+  const to=setTimeout(()=>status("Duomenų kol kas nepavyksta pasiekti, bandoma toliau…"),10000);
+  try{
+    if(!plan)plan=await readDoc("plan");
+    let m=await readDoc(k);
+    clearTimeout(to);status("");
+    sample=false;
+    if(!m){
+      if(!plan&&k===curKey){m=clone(SAMPLE);sample=true}
+      else m=blankMonth(plan);
+    }
+    month=norm(m);
+  }catch(e){
+    clearTimeout(to);status("Nepavyko įkelti duomenų.");
+    month=month||blankMonth(plan);
+  }
+  $("sampleNote").hidden=!sample;
+  renderPlan();render();
+}
+
+function stashVal(){return sample?SAMPLE.stash:(+plan?.stash||0)}
+function totals(){
+  const planned=month.incomes.reduce((s,f)=>s+(+f.a||0),0);
+  const extra=month.entries.filter(e=>e.k==="in").reduce((s,e)=>s+(+e.a||0),0);
+  const inc=planned+extra;
+  const fixed=month.fixed.reduce((s,f)=>s+(+f.a||0),0);
+  const sav=+month.savings||0;
+  const free=inc-fixed-sav;
+  const outs=month.entries.filter(e=>e.k!=="in");
+  const spent=outs.reduce((s,e)=>s+(+e.a||0),0);
+  const needs=outs.filter(e=>NEEDS.has(e.c)).reduce((s,e)=>s+(+e.a||0),0);
+  return{planned,extra,inc,fixed,sav,free,spent,needs,wants:spent-needs,left:free-spent};
+}
+function phase(){const k=keyOf(view.y,view.m);return k===curKey?"cur":k<curKey?"past":"fut"}
+function received(f){const p=phase();return p==="past"||(p==="cur"&&(+f.day||1)<=now.getDate())}
+
+function render(){
+  const ph=phase(),isCur=ph==="cur",days=dim(view.y,view.m);
+  $("mname").textContent=`${MN[view.m]} ${view.y}`;
+  $("next").disabled=ph!=="past";
+  const t=totals();
+  $("leftLbl").textContent=t.left<0?`Viršyta ${MA[view.m]}`:(ph==="past"?`Liko nepanaudota ${MA[view.m]}`:`Liko išleisti ${MA[view.m]}`);
+  $("left").textContent=eur(Math.abs(t.left));
+  $("left").classList.toggle("neg",t.left<0);
+  const dl=isCur?days-now.getDate()+1:0;
+  if(!t.inc)$("perDay").textContent="Įvesk pajamas plane apačioje, ir čia matysi, kiek gali išleisti.";
+  else if(t.left<0)$("perDay").textContent="Šią sumą tektų imti iš santaupų. Iki mėnesio pabaigos leisk tik būtiniausioms išlaidoms.";
+  else if(isCur)$("perDay").textContent=`≈ ${eur(t.left/dl)} per dieną, liko ${dl} d.`;
+  else $("perDay").textContent=ph==="past"?(t.left>0?"Šią sumą verta papildomai pervesti į santaupas.":""):"Mėnuo dar neprasidėjo.";
+  const pills=[];
+  if(isCur&&t.inc&&t.free>0){
+    const exp=t.free*now.getDate()/days,diff=t.spent-exp;
+    pills.push(diff>5?`Leidi greičiau nei planas: +${eur(diff)}`:diff<-5?`${eur(-diff)} mažiau nei planas – puiku`:"Laikaisi plano");
+  }
+  if(isCur){
+    const next=month.incomes.filter(f=>(+f.a||0)>0&&!received(f)).sort((a,b)=>a.day-b.day)[0];
+    if(next)pills.push(`Laukiama: ${next.n||"pajamos"} ${eur(next.a)}, ${next.day} d.`);
+  }
+  $("pills").innerHTML=pills.map(p=>`<span class="pill">${esc(p)}</span>`).join("");
+  const over=Math.max(0,t.spent-Math.max(t.free,0)),spentIn=t.spent-over;
+  const total=Math.max(t.inc,t.fixed+t.sav+t.spent);
+  const ww=v=>total>0?Math.max(0,v/total*100):0;
+  $("bar").innerHTML=[["s-fix",t.fixed],["s-sav",t.sav],["s-sp",spentIn],["s-over",over],["s-left",Math.max(t.left,0)]].map(([c,v])=>`<i class="${c}" style="width:${ww(v).toFixed(2)}%"></i>`).join("");
+  $("meter").querySelector(".tick")?.remove();
+  if(isCur&&total>0&&t.free>0){
+    const p=ww(t.fixed+t.sav+t.free*now.getDate()/days);
+    const tk=document.createElement("div");tk.className="tick"+(p>75?" r":"");tk.style.left=p.toFixed(2)+"%";
+    tk.innerHTML="<span>šiandien pagal planą</span>";$("meter").appendChild(tk);
+  }
+  $("legend").innerHTML=[["s-fix","Fiksuotos",t.fixed],["s-sav","Taupymas",t.sav],["s-sp","Išleista",t.spent],["s-left","Liko",Math.max(t.left,0)]].map(([c,l,v])=>`<li><i class="${c}"></i>${l}<b>${eur(v)}</b></li>`).join("");
+  $("sum").textContent=`${eur(t.inc)} pajamos − ${eur(t.fixed)} fiksuotos − ${eur(t.sav)} taupymas = ${eur(t.free)} laisvai išleisti`;
+  renderFlow(t,days,ph);renderCats(t);renderList();renderAdvice(t);
+}
+
+function renderFlow(t,days,ph){
+  const got=month.incomes.filter(f=>(+f.a||0)>0&&received(f)).reduce((s,f)=>s+(+f.a||0),0)+t.extra;
+  const wait=t.planned+t.extra-got;
+  $("flowTot").innerHTML=`Gauta <b>${eur(got)}</b>${wait>0?` · laukiama <b>${eur(wait)}</b>`:""} · išleista <b>${eur(t.spent)}</b>`;
+  const marks=[...month.incomes.filter(f=>(+f.a||0)>0).map(f=>({n:f.n||"Pajamos",a:+f.a,day:Math.min(Math.max(+f.day||1,1),days),pend:!received(f)})),
+    ...month.entries.filter(e=>e.k==="in").map(e=>({n:e.c,a:+e.a,day:+String(e.d).slice(8,10),pend:false}))];
+  let lastP=-99,lv=0;
+  $("flIn").innerHTML=marks.sort((a,b)=>a.day-b.day).map(m=>{
+    const p=(m.day-.5)/days*100;
+    lv=p-lastP<30?1-lv:0;lastP=p;
+    return `<div class="mk${m.pend?" pend":""}${p>70?" r":""}" style="left:${p.toFixed(2)}%"><span style="top:${lv*40}px">${esc(m.n)}<small>${eur(m.a)} · ${m.day} d.</small></span></div>`}).join("");
+  const per=Array(days).fill(0);
+  for(const e of month.entries)if(e.k!=="in"){const dd=+String(e.d).slice(8,10);if(dd>=1&&dd<=days)per[dd-1]+=+e.a||0}
+  const mx=Math.max(...per,1);
+  const cols=`repeat(${days},minmax(0,1fr))`;
+  $("flOut").style.gridTemplateColumns=cols;$("flDays").style.gridTemplateColumns=cols;
+  const td=now.getDate();
+  $("flOut").innerHTML=per.map((v,i)=>{
+    const fut=ph==="fut"||(ph==="cur"&&i+1>td);
+    return `<div class="${fut?"fut":""}${ph==="cur"&&i+1===td?" tod":""}" title="${i+1} d.: ${eur(v)}"><i style="height:${(v/mx*100).toFixed(1)}%"></i></div>`}).join("");
+  $("flDays").innerHTML=per.map((v,i)=>{const d=i+1;return `<span>${d===1||d%5===0&&days-d>2||d===days?d:""}</span>`}).join("");
+  $("flMax").textContent=mx>1?`Apačioje: išlaidos per dieną (daugiausia ${eur(mx)})`:"Apačioje: išlaidos per dieną";
+}
+
+function renderCats(t){
+  const by={};for(const e of month.entries)if(e.k!=="in")by[e.c]=(by[e.c]||0)+(+e.a||0);
+  const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  if(!rows.length){$("catList").innerHTML=`<p class="empty">Kol kas išlaidų nėra.</p>`;return}
+  const mx=rows[0][1];
+  $("catList").innerHTML=rows.map(([c,v])=>`<div class="catrow"><span>${esc(c)}</span><div class="tr"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div><b>${eur(v)} <small>${Math.round(v/t.spent*100)} %</small></b></div>`).join("");
+}
+
+const dayFmt=new Intl.DateTimeFormat("lt-LT",{weekday:"long",month:"long",day:"numeric"});
+function renderList(){
+  const es=[...month.entries].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.ts||0)-(a.ts||0));
+  if(!es.length){$("list").innerHTML=`<p class="empty">Įrašų dar nėra. Pridėk pirmą išlaidą viršuje.</p>`;return}
+  let html="",cur="";
+  const LIM=12,shown=showAll?es:es.slice(0,LIM);
+  for(const e of shown){
+    if(e.d!==cur){cur=e.d;const [y,m,dd]=String(e.d).split("-").map(Number);const s=dayFmt.format(new Date(y,m-1,dd));html+=`<div class="day">${esc(s.charAt(0).toUpperCase()+s.slice(1))}</div>`}
+    const inn=e.k==="in";
+    html+=`<div class="ent"><div><span class="c">${esc(e.c)}</span>${e.t?`<span class="n">${esc(e.t)}</span>`:""}</div><b class="${inn?"in":""}">${inn?"+":""}${eur(+e.a||0)}</b><button class="del" data-id="${esc(e.id)}" aria-label="Ištrinti">×</button></div>`;
+  }
+  if(es.length>LIM)html+=`<button class="btn ghost more" type="button" id="moreBtn">${showAll?"Rodyti mažiau":`Rodyti visus (${es.length})`}</button>`;
+  $("list").innerHTML=html;
+}
+
+function renderAdvice(t){
+  if(!t.inc){$("rules").innerHTML=`<p class="empty">Įvesk pajamas plane, ir čia pamatysi, kaip jas paskirstyti.</p>`;$("tips").innerHTML="";return}
+  const pc=v=>Math.round(v/t.inc*100);
+  const nd=t.fixed+t.needs;
+  const R=[["Būtinos išlaidos",nd,50,"max","Fiksuotos + maistas, transportas, namai, sveikata"],["Norai",t.wants,30,"max","Kavinės, pramogos, drabužiai, dovanos, kita"],["Taupymas",t.sav,20,"min","Kiek atidedi per mėnesį"]];
+  $("rules").innerHTML=R.map(([n,v,tg,mode,ex])=>{
+    const p=pc(v),bad=mode==="max"?p>tg:p<tg;
+    return `<div class="rule${bad?" bad":""}"><span><b style="color:var(--ink)">${n}</b></span><b>${eur(v)} · ${p} %</b><div class="tr"><i style="width:${Math.min(p,100)}%"></i><em style="left:${tg}%" title="tikslas ${tg} %"></em></div><small>${ex}. Tikslas: ${mode==="max"?"iki":"bent"} ${tg} % (${eur(t.inc*tg/100)})</small></div>`}).join("");
+  const tips=[];
+  const rec=r10(t.inc*.2);
+  if(t.sav<rec){
+    tips.push(`<div class="tip"><h3>Siūlau taupyti ${eur(rec)} per mėnesį</h3><p>Tai 20 % tavo pajamų. Dabar atidedi ${eur(t.sav)}.${pc(nd)>50?" Būtinos išlaidos jau viršija 50 %, todėl pradėk nuo 10 % ir didink, kai galėsi.":""}</p><button class="btn" type="button" data-setsav="${pc(nd)>50?r10(t.inc*.1):rec}">Nustatyti ${eur(pc(nd)>50?r10(t.inc*.1):rec)}</button></div>`);
+  }
+  const incs=month.incomes.filter(f=>(+f.a||0)>0);
+  if(t.sav>0&&incs.length){
+    const pl=incs.reduce((s,f)=>s+(+f.a),0);
+    tips.push(`<div class="tip"><h3>Kiek atidėti nuo kiekvienų pajamų</h3><ul>${incs.map(f=>`<li>Gavęs <b>${esc(f.n||"pajamas")}</b> (${+f.day||1} d.): perkelk <b>${eur(Math.round(t.sav*(+f.a)/pl))}</b> į taupomąją sąskaitą</li>`).join("")}</ul><p class="hint">Swedbank programėlėje tam nustatyk periodinius mokėjimus tomis dienomis.</p></div>`);
+  }
+  const target=r10(3*(t.inc-t.sav)),st=stashVal();
+  if(st>=target)tips.push(`<div class="tip"><h3>Saugumo rezervas sukauptas</h3><p>Turi ${eur(st)}: tai daugiau nei 3 mėnesių pragyvenimas (${eur(target)}). Toliau taupyk konkretiems tikslams: atostogoms, automobiliui, būstui.</p></div>`);
+  else{
+    const mo=t.sav>0?Math.ceil((target-st)/t.sav):0;
+    tips.push(`<div class="tip"><h3>Pirmas tikslas: saugumo rezervas ${eur(target)}</h3><p>Tai 3 mėnesių pragyvenimas, jei netikėtai prireiktų pinigų. Dabar turi ${eur(st)} (${Math.round(st/target*100)} %).</p><div class="tr" style="margin-bottom:8px"><i style="width:${Math.min(100,st/target*100).toFixed(1)}%"></i></div><p>${t.sav>0?`Atidėdamas ${eur(t.sav)} per mėnesį, jį sukaupsi per <b>${mo} mėn.</b>`:"Nustatyk taupymo sumą plane, ir apskaičiuosiu, per kiek laiko jį sukaupsi."}</p></div>`);
+  }
+  $("tips").innerHTML=tips.join("");
+}
+
+function rowHtml(list,f,i){
+  const n=`<input type="text" id="${list}n${i}" data-l="${list}" data-i="${i}" data-f="n" value="${esc(f.n||"")}" aria-label="Pavadinimas">`;
+  const a=`<input type="text" id="${list}a${i}" inputmode="decimal" data-l="${list}" data-i="${i}" data-f="a" value="${nv(f.a)}" placeholder="0" aria-label="Suma, €">`;
+  const d=list==="incomes"?`<input type="text" id="${list}d${i}" inputmode="numeric" maxlength="2" data-l="${list}" data-i="${i}" data-f="day" value="${+f.day||""}" aria-label="Mėnesio diena">`:"";
+  return `<div class="fx${list==="incomes"?" inc":""}">${n}${a}${d}<button class="del" type="button" data-rm="${i}" data-l="${list}" aria-label="Pašalinti eilutę">×</button></div>`;
+}
+function renderPlan(){
+  $("sav").value=nv(month.savings);
+  $("stash").value=nv(stashVal());
+  $("planTitle").textContent=`Mėnesio planas: ${MA[view.m]}`;
+  for(const l of ["incomes","fixed"])$(l).innerHTML=month[l].map((f,i)=>rowHtml(l,f,i)).join("");
+}
+
+document.querySelectorAll("input[name=kind]").forEach(r=>r.addEventListener("change",renderCatsPick));
+
+$("addForm").addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const a=num($("amt").value);
+  if(!(a>0)){$("err").textContent="Įvesk sumą, pvz. 12,50";$("amt").focus();return}
+  const dt=$("date").value||todayStr;
+  const [y,m]=dt.split("-").map(Number);
+  if(y!==view.y||m-1!==view.m){$("err").textContent=`Data turi būti ${MA[view.m]}. Kitam mėnesiui pirmiau perjunk mėnesį viršuje.`;return}
+  if(sample)leaveSample();
+  $("err").textContent="";
+  const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),a:Math.round(a*100)/100,c:document.querySelector("input[name=cat]:checked").value,t:$("memo").value.trim(),d:dt,ts:Date.now()};
+  if(kind()==="in")e.k="in";
+  month.entries.push(e);
+  $("amt").value="";$("memo").value="";
+  saveMonth();render();$("amt").focus();
+});
+
+$("list").addEventListener("click",ev=>{
+  if(ev.target.closest("#moreBtn")){showAll=!showAll;renderList();return}
+  const b=ev.target.closest("[data-id]");if(!b)return;
+  const i=month.entries.findIndex(e=>e.id===b.dataset.id);if(i<0)return;
+  lastDel={e:month.entries[i],k:keyOf(view.y,view.m)};
+  month.entries.splice(i,1);saveMonth();render();
+  $("toastTxt").textContent=`Ištrinta: ${lastDel.e.c} ${eur(lastDel.e.a)}`;$("toast").hidden=false;
+  clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").hidden=true;lastDel=null},6000);
+});
+$("undo").addEventListener("click",()=>{
+  if(lastDel&&lastDel.k===keyOf(view.y,view.m)){month.entries.push(lastDel.e);saveMonth();render()}
+  lastDel=null;$("toast").hidden=true;
+});
+
+$("sav").addEventListener("input",()=>{
+  if(sample)leaveSample();
+  month.savings=Math.max(0,num($("sav").value)||0);render();savePlanSoon();
+});
+$("stash").addEventListener("input",()=>{
+  if(sample)leaveSample();
+  plan={...(plan||{}),stash:Math.max(0,num($("stash").value)||0)};render();
+  clearTimeout(stashT);stashT=setTimeout(()=>{stashT=0;writeDoc("plan",plan)},600);
+});
+function setSav(v){if(sample)leaveSample();month.savings=v;$("sav").value=nv(v);render();savePlanSoon()}
+$("quick").addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-p]");if(!b)return;
+  if(sample)leaveSample();
+  const t=totals();
+  if(!t.inc){status("Pirmiausia įvesk pajamas.");$("incomesa0")?.focus();return}
+  setSav(Math.round(t.inc*b.dataset.p/100));
+});
+$("tips").addEventListener("click",ev=>{const b=ev.target.closest("[data-setsav]");if(b)setSav(+b.dataset.setsav)});
+
+for(const l of ["incomes","fixed"]){
+  $(l).addEventListener("input",ev=>{
+    const el=ev.target,i=+el.dataset.i;if(isNaN(i))return;
+    const v=el.value,f=el.dataset.f;
+    if(sample)leaveSample();
+    if(!month[l][i])return;
+    if(f==="day"){const dn=Math.round(num(v));if(!(dn>=1))return;month[l][i].day=Math.min(31,dn)}
+    else month[l][i][f]=f==="n"?v:Math.max(0,num(v)||0);
+    render();savePlanSoon();
+  });
+  $(l).addEventListener("click",ev=>{
+    const b=ev.target.closest("[data-rm]");if(!b)return;
+    if(sample)leaveSample();
+    month[l].splice(+b.dataset.rm,1);renderPlan();render();savePlanSoon();
+  });
+}
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{
+  const l=b.dataset.add;
+  if(sample)leaveSample();
+  month[l].push(l==="incomes"?{n:"",a:0,day:15}:{n:"",a:0});renderPlan();render();
+  $(l+"n"+(month[l].length-1)).focus();
+}));
+$("startBtn").addEventListener("click",()=>{startFresh();$("planSec").scrollIntoView({behavior:"smooth"});$("incomesa0")?.focus({preventScroll:true})});
+$("clearPlan").addEventListener("click",()=>{startFresh();$("incomesa0")?.focus()});
+$("prev").addEventListener("click",()=>{flushPending();view.m--;if(view.m<0){view.m=11;view.y--}$("date").value=`${view.y}-${pad(view.m+1)}-01`;load()});
+$("next").addEventListener("click",()=>{if(keyOf(view.y,view.m)>=curKey)return;flushPending();view.m++;if(view.m>11){view.m=0;view.y++}
+  $("date").value=keyOf(view.y,view.m)===curKey?todayStr:`${view.y}-${pad(view.m+1)}-01`;load()});
+
+const tabBtns=[...document.querySelectorAll("[data-go]")];
+const smooth=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+let navLock=0;
+function markTab(id){tabBtns.forEach(b=>{const on=b.dataset.go===id;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})}
+tabBtns.forEach(b=>b.addEventListener("click",()=>{
+  const id=b.dataset.go,el=$(id);if(!el)return;
+  markTab(id);navLock=Date.now();
+  el.scrollIntoView({behavior:smooth,block:"start"});
+  if(id==="addForm")setTimeout(()=>$("amt").focus({preventScroll:true}),smooth==="smooth"?450:0);
+}));
+const secObs=new IntersectionObserver(es=>{
+  if(Date.now()-navLock<900)return;
+  const vis=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];
+  if(vis)markTab(vis.target.id);
+},{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll("[data-sec]").forEach(s=>secObs.observe(s));
+$("list").closest("section").id="secList";
+markTab("secTop");
+
+/* ---------- Backup and restore ---------- */
+const META="budget-meta:lastBackup";
+const APP_ID="my-budget";
+let pendingRestore=null;
+function allData(){
+  const d={};
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(PFX))d[k.slice(PFX.length)]=JSON.parse(localStorage.getItem(k))}}catch(e){}
+  return d;
+}
+function backupText(){flushPending();return JSON.stringify({app:APP_ID,v:1,saved:new Date().toISOString(),data:allData()})}
+const bname=ext=>`budget-backup-${todayStr}.${ext}`;
+function lastBackupTime(){try{return +localStorage.getItem(META)||0}catch(e){return 0}}
+function markBackup(){try{localStorage.setItem(META,String(Date.now()))}catch(e){}showBackupInfo()}
+function showBackupInfo(){
+  const t=lastBackupTime();
+  $("lastBackup").textContent=t?`Paskutinė kopija: ${new Date(t).toLocaleDateString("lt-LT")}`:"Kopija dar nedaryta.";
+  const old=!t||Date.now()-t>30*864e5;
+  const n=month&&!sample?month.entries.length:0;
+  $("backupNote").hidden=!(old&&n>=10);
+  $("backupNoteTxt").textContent=t?"Paskutinę atsarginę kopiją darei daugiau nei prieš mėnesį. Išsaugok naują.":"Dar nesi išsaugojęs atsarginės kopijos. Išsaugok ją, kad neprarastum duomenų.";
+}
+function downloadBackup(){
+  const u=URL.createObjectURL(new Blob([backupText()],{type:"application/json"}));
+  const a=document.createElement("a");a.href=u;a.download=bname("json");document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),5000);
+  markBackup();status("Kopija išsaugota į failą "+bname("json")+" (aplankas „Atsisiuntimai“).");
+}
+let canShareFiles=false;
+try{canShareFiles=!!(navigator.canShare&&navigator.canShare({files:[new File(["x"],"t.txt",{type:"text/plain"})]}))}catch(e){}
+$("shareBackup").hidden=!canShareFiles;
+async function shareBackup(){
+  const f=new File([backupText()],bname("txt"),{type:"text/plain"});
+  try{await navigator.share({files:[f],title:"Biudžeto kopija"});markBackup();status("Kopija išsiųsta.")}
+  catch(e){if(!e||e.name!=="AbortError")downloadBackup()}
+}
+$("saveBackup").addEventListener("click",downloadBackup);
+$("shareBackup").addEventListener("click",shareBackup);
+$("backupNow").addEventListener("click",()=>canShareFiles?shareBackup():downloadBackup());
+$("restoreBtn").addEventListener("click",()=>$("restoreFile").click());
+$("restoreFile").addEventListener("change",async()=>{
+  const f=$("restoreFile").files[0];$("restoreFile").value="";if(!f)return;
+  $("dataErr").textContent="";
+  let body=null;
+  try{body=JSON.parse(await f.text())}catch(e){}
+  const okKey=k=>/^(plan|m-\d{4}-\d{2})$/.test(k);
+  const valid=body&&body.app===APP_ID&&body.data&&typeof body.data==="object"&&!Array.isArray(body.data)
+    &&Object.keys(body.data).length>0&&Object.keys(body.data).every(k=>okKey(k)&&body.data[k]&&typeof body.data[k]==="object"&&!Array.isArray(body.data[k]));
+  if(!valid){$("dataErr").textContent="Šis failas nėra „Mano biudžeto“ kopija.";return}
+  const months=Object.keys(body.data).filter(k=>k!=="plan").length;
+  const d=new Date(body.saved);
+  $("dlgTxt").textContent=`Kopija iš ${isNaN(d)?"nežinomos datos":d.toLocaleDateString("lt-LT")}, mėnesių su duomenimis: ${months}. Dabartiniai duomenys šiame telefone bus pakeisti kopijos duomenimis.`;
+  pendingRestore=body.data;
+  const dlg=$("restoreDlg");
+  if(dlg.showModal)dlg.showModal();else if(window.confirm($("dlgTxt").textContent))applyRestore();
+});
+$("dlgNo").addEventListener("click",()=>{pendingRestore=null;$("restoreDlg").close()});
+$("dlgYes").addEventListener("click",()=>{$("restoreDlg").close();applyRestore()});
+async function applyRestore(){
+  if(!pendingRestore)return;
+  clearTimeout(planT);planT=0;clearTimeout(stashT);stashT=0;
+  try{
+    const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(PFX))old.push(k)}
+    old.forEach(k=>localStorage.removeItem(k));
+    for(const [k,v] of Object.entries(pendingRestore))localStorage.setItem(PFX+k,JSON.stringify(v));
+  }catch(e){$("dataErr").textContent="Nepavyko atkurti: telefono atmintis pilna arba užblokuota.";return}
+  pendingRestore=null;plan=null;sample=false;$("fromSample").hidden=true;
+  view={y:now.getFullYear(),m:now.getMonth()};
+  await load();showBackupInfo();
+  status("Duomenys atkurti iš kopijos.");
+  $("secTop").scrollIntoView({behavior:smooth});
+}
+$("addForm").addEventListener("submit",()=>setTimeout(showBackupInfo,0));
+
+month=blankMonth(null);render();renderPlan();
+
+useLocal=true;
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+load().then(showBackupInfo);
+}
+</script>
+</body>
+</html>
